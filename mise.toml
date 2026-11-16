@@ -109,7 +109,7 @@ exec topgrade --config "{{config_root}}/topgrade.toml" --only "${steps[@]}"
 '''
 
 [tasks.update-mise]
-description = "Bump global mise tools that the package catalog marks @latest"
+description = "Bump global mise tools that the package catalog marks @latest, then commit config + lock"
 # Calls mise directly: topgrade's mise step can't limit `mise upgrade` to
 # specific tools. Runs from $HOME so --bump rewrites the global config, not
 # this repo's mise.toml. Catalog tools this host lacks are skipped by mise.
@@ -123,6 +123,21 @@ tools=$("$py" "{{config_root}}/ansible/scripts/mise_latest.py")
 mise plugins update
 # shellcheck disable=SC2086
 mise upgrade --bump $tools "$@"
+
+# Pull the bumped global config + lockfile back into the chezmoi source and
+# commit just those two files (pathspec commit leaves other staged work alone).
+cfg="$HOME/.config/mise/config.toml"
+lock="$HOME/.config/mise/mise.lock"
+chezmoi add "$cfg" "$lock"
+src_cfg=$(chezmoi source-path "$cfg")
+src_lock=$(chezmoi source-path "$lock")
+cd "{{config_root}}"
+git add -- "$src_cfg" "$src_lock"
+if git diff --cached --quiet -- "$src_cfg" "$src_lock"; then
+  echo "mise config/lock unchanged; nothing to commit"
+else
+  git commit -m "[Mise] Update mise and its packages" -- "$src_cfg" "$src_lock"
+fi
 '''
 
 [tasks.aur-conflicts]
