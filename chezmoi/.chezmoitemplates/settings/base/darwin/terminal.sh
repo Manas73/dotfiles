@@ -1,1 +1,1 @@
- open -a Ghostty
+open -a Alacritty
