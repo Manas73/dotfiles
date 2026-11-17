@@ -66,7 +66,7 @@ history = 2000
 save_to_clipboard = true
 
 [terminal.shell]
-program = "/usr/bin/fish"
+program = "{{ lookPath "fish" | default "/usr/bin/fish" }}"
 
 [window]
 dynamic_title = false

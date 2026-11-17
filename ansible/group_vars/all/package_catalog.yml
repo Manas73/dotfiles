@@ -46,6 +46,8 @@ package_catalog:
     darwin:
       provider: cask
       packages: [alacritty]
+      # Disabled upstream (fails_gatekeeper_check, 2026-09-01).
+      bypass_disabled: true
 
   alfred:
     darwin:
