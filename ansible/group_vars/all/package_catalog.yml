@@ -870,7 +870,7 @@ package_catalog:
       packages: [ttf-sourcecodepro-nerd]
     darwin:
       provider: cask
-      packages: [font-source-code-pro]
+      packages: [font-sauce-code-pro-nerd-font]
 
   ttf-vista-fonts:
     arch:
