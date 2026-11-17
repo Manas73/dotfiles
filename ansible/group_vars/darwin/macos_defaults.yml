@@ -295,3 +295,12 @@ macos_defaults:
     key: AppleCurrentKeyboardLayoutInputSourceID
     type: string
     value: com.apple.keylayout.US
+
+  # --- Alacritty --------------------------------------------------------
+  # Match Ghostty's glyph weight (font-thicken = false): without this,
+  # Alacritty on macOS inherits font smoothing, which dilates strokes and
+  # makes text look bolder. Takes effect on Alacritty's next launch.
+  - domain: org.alacritty
+    key: AppleFontSmoothing
+    type: int
+    value: 0
