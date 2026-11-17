@@ -56,7 +56,7 @@ From the repo root (`~/.local/share/chezmoi`):
 | `mise run apply` | full provision (sudo) |
 | `mise run packages` | packages only (sudo) |
 | `mise run services` | enable services only (sudo) |
-| `mise run dotfiles` | re-apply dotfiles + wallpaper |
+| `mise run dotfiles` | re-apply dotfiles + wallpaper + macOS defaults |
 | `mise run deps` | refresh Ansible collections |
 
 Host-acting tasks (`apply`, `dotfiles`, `packages`, `services`) use

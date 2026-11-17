@@ -1,5 +1,6 @@
 ---
-# Chezmoi config rendering, dotfile apply, and recipe wallpaper.
+# Chezmoi config rendering, dotfile apply, recipe wallpaper, and macOS
+# user defaults (Darwin hosts only; no sudo needed).
 # Invoked by `mise run dotfiles`.
 
 - name: Render Chezmoi config and apply dotfiles
@@ -27,3 +28,14 @@
       ansible.builtin.import_tasks: tasks/normalize_wallpaper.yml
   roles:
     - role: wallpaper
+
+- name: Apply macOS user defaults
+  hosts: darwin
+  gather_facts: true
+  tags: [macos, defaults]
+  pre_tasks:
+    - name: Load machine recipe
+      ansible.builtin.import_tasks: tasks/load_recipe.yml
+      tags: [always]
+  roles:
+    - role: macos_defaults

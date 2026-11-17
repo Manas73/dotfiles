@@ -83,7 +83,7 @@ dir = "{{config_root}}/ansible"
 run = 'ansible-playbook playbooks/site.yml --limit "$(hostname)" --ask-become-pass'
 
 [tasks.dotfiles]
-description = "Re-apply dotfiles only (chezmoi.toml + chezmoi apply + wallpaper)"
+description = "Re-apply dotfiles only (chezmoi.toml + chezmoi apply + wallpaper + macOS defaults)"
 dir = "{{config_root}}/ansible"
 run = 'ansible-playbook playbooks/dotfiles.yml --limit "$(hostname)"'
 

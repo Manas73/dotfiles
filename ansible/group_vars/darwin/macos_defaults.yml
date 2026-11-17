@@ -263,3 +263,35 @@ macos_defaults:
     value: true
     notify:
       - Restart SystemUIServer
+
+  # --- Keyboard input source: U.S. only --------------------------------
+  # Replaces ABC (or anything else) with the U.S. layout. osx_defaults
+  # can't express arrays of dicts, so each item is an XML plist <dict>
+  # string, which `defaults write -array` parses into a real dict. The
+  # module can't diff these back, so these entries report "changed" on
+  # every run. Takes effect after logging out and back in.
+  - domain: com.apple.HIToolbox
+    key: AppleEnabledInputSources
+    type: array
+    value:
+      - <dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>0</integer><key>KeyboardLayout Name</key><string>U.S.</string></dict>
+      - <dict><key>Bundle ID</key><string>com.apple.CharacterPaletteIM</string><key>InputSourceKind</key><string>Non Keyboard Input Method</string></dict>
+      - <dict><key>Bundle ID</key><string>com.apple.PressAndHold</string><key>InputSourceKind</key><string>Non Keyboard Input Method</string></dict>
+
+  - domain: com.apple.HIToolbox
+    key: AppleSelectedInputSources
+    type: array
+    value:
+      - <dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>0</integer><key>KeyboardLayout Name</key><string>U.S.</string></dict>
+      - <dict><key>Bundle ID</key><string>com.apple.PressAndHold</string><key>InputSourceKind</key><string>Non Keyboard Input Method</string></dict>
+
+  - domain: com.apple.HIToolbox
+    key: AppleInputSourceHistory
+    type: array
+    value:
+      - <dict><key>InputSourceKind</key><string>Keyboard Layout</string><key>KeyboardLayout ID</key><integer>0</integer><key>KeyboardLayout Name</key><string>U.S.</string></dict>
+
+  - domain: com.apple.HIToolbox
+    key: AppleCurrentKeyboardLayoutInputSourceID
+    type: string
+    value: com.apple.keylayout.US
