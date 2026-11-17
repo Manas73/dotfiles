@@ -5,6 +5,9 @@
 #   provider_packages (list[str]) — formulae
 #   provider_casks    (list[str]) — casks
 #   provider_taps     (list[str]) — user/repo taps for either
+#   provider_casks_bypass_disabled (list[str], optional) — subset of
+#       provider_casks that upstream disabled; installed from a patched
+#       local tap (files/brew_cask_bypass_disabled.sh) instead
 #
 # Missing brew: official install.sh (NONINTERACTIVE).
 # community.general.homebrew{,_tap,_cask} find brew in
@@ -123,8 +126,14 @@
   when: provider_packages | length > 0
   tags: [packages, brew, cask, darwin]
 
+- name: Split disabled-bypass casks from regular casks
+  ansible.builtin.set_fact:
+    brew_casks_bypass: "{{ provider_casks_bypass_disabled | default([]) | intersect(provider_casks) | unique | sort }}"
+    brew_casks_regular: "{{ provider_casks | difference(provider_casks_bypass_disabled | default([])) | unique | sort }}"
+  tags: [packages, brew, cask, darwin]
+
 - name: Install Homebrew casks
-  when: provider_casks | length > 0
+  when: brew_casks_regular | length > 0 or brew_casks_bypass | length > 0
   block:
     # Adopting an externally-installed app (e.g. Chrome installed manually)
     # runs `sudo chmod` to fix its permissions. That sudo has no TTY under
@@ -140,12 +149,31 @@
 
     - name: Install casks (adopting any externally-installed apps)
       community.general.homebrew_cask:
-        name: "{{ provider_casks | unique | sort }}"
+        name: "{{ brew_casks_regular }}"
         state: present
         # Adopt apps already present in /Applications instead of failing
         # on the existing-app conflict.
         accept_external_apps: true
         install_options: adopt
+      when: brew_casks_regular | length > 0
+
+    # Upstream-disabled casks (catalog `bypass_disabled: true`): brew
+    # refuses them, so the script installs a copy without `disable!` from
+    # a local tap and clears quarantine. Only acts on casks not installed.
+    - name: Install upstream-disabled casks via a patched local tap
+      ansible.builtin.script:
+        cmd: >-
+          brew_cask_bypass_disabled.sh
+          {{ '--check' if ansible_check_mode else '' }}
+          {{ packages_brew_bypass_tap | quote }}
+          {{ brew_casks_bypass | map('quote') | join(' ') }}
+        executable: /bin/bash
+      environment:
+        PATH: "{{ homebrew_prefix }}/bin:{{ ansible_facts['env']['PATH'] }}"
+      check_mode: false
+      register: brew_bypass
+      changed_when: "'changed:' in (brew_bypass.stdout | default(''))"
+      when: brew_casks_bypass | length > 0
   always:
     - name: Remove the temporary passwordless sudo drop-in for casks
       ansible.builtin.file:

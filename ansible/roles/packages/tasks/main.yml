@@ -109,6 +109,7 @@
   vars:
     provider_packages: "{{ packages_resolved.packages.brew | default([]) }}"
     provider_casks: "{{ packages_resolved.packages.cask | default([]) }}"
+    provider_casks_bypass_disabled: "{{ packages_resolved.bypass_disabled | default([]) }}"
     provider_taps: >-
       {{
         (

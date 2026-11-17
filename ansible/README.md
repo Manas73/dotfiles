@@ -262,6 +262,25 @@ Rules:
   | `chmod` | `path`, `mode` (string: octal `"0755"` or symbolic `"+x"`; quote octal), optional `optional` | Set mode on an existing path. |
   | `desktop_exec` | `path` (must end in `.desktop`), `exec` (value, no `Exec=` prefix), optional `optional`, optional `section` (default `Desktop Entry`) | Rewrite `Exec=` on a `.desktop` file. |
 
+- Optional `bypass_disabled: true` on a `cask` block installs a cask that
+  upstream marked `disable!` (Homebrew has no flag for this). brew.yml
+  hands those casks to `roles/packages/files/brew_cask_bypass_disabled.sh`,
+  which copies the cask source (at the API's commit) into the local tap
+  `packages_brew_bypass_tap` (default `local/bypass-disabled`) without the
+  `disable!` line and installs it from there with `--adopt`. On every
+  run it also clears `com.apple.quarantine` from each flagged cask's
+  `.app` (`xattr -dr`), including casks installed earlier. Installed
+  casks are never reinstalled, so it doesn't upgrade them; reinstall by
+  hand to pick up a newer version.
+
+  ```yaml
+  alacritty:
+    darwin:
+      provider: cask
+      packages: [alacritty]
+      bypass_disabled: true
+  ```
+
 ### packages role (resolve + install)
 
 `roles/packages` does the following (see `roles/packages/tasks/main.yml`):
@@ -274,7 +293,7 @@ Rules:
    list. Unknown profile names are silently ignored.
 3. Resolve the aggregated list through the catalog via the `resolve_catalog`
    filter, producing
-   `packages_resolved = {packages: {provider: [pkg, ...]}, taps: {provider: [tap, ...]}, post_install: [action, ...]}`.
+   `packages_resolved = {packages: {provider: [pkg, ...]}, taps: {provider: [tap, ...]}, post_install: [action, ...], bypass_disabled: [cask, ...]}`.
 4. Include provider task files in fixed order for each non-empty bucket:
    `pacman.yml` → `aur.yml` → `brew.yml` (formulae + casks) → `mise.yml` → `uv.yml`.
 5. Run `post_install.yml` for each resolved action (no-op when the list

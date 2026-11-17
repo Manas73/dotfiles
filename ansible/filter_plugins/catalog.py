@@ -2,11 +2,13 @@
 
 Resolves a list of logical application names against the per-OS package
 catalog. Returns ``{"packages": {provider: [pkg, ...]},
-"taps": {provider: [tap, ...]}, "post_install": [action, ...]}``.
+"taps": {provider: [tap, ...]}, "post_install": [action, ...],
+"bypass_disabled": [cask, ...]}``.
 Package buckets feed ``roles/packages/tasks/<name>.yml`` as
 ``provider_packages``; tap buckets feed brew/cask as ``provider_taps``;
 ``post_install`` feeds ``roles/packages/tasks/post_install.yml`` after
-the provider installs.
+the provider installs; ``bypass_disabled`` lists casks brew.yml installs
+through a patched local tap instead of the normal cask module.
 
 Catalog schema (in YAML)::
 
@@ -34,6 +36,11 @@ Catalog schema (in YAML)::
     # unqualified formula/cask names:
     fresh-editor:
       darwin: { provider: brew, packages: [fresh-editor], taps: [sinelaw/fresh] }
+
+    # Cask that upstream marked ``disable!`` (e.g. fails Gatekeeper).
+    # brew.yml strips the stanza into a local tap and installs from there.
+    alacritty:
+      darwin: { provider: cask, packages: [alacritty], bypass_disabled: true }
 
     # Multi-provider per OS — the per-OS value is a list of {provider, packages}.
     # Use when one logical name needs packages from different providers on the
@@ -64,6 +71,9 @@ Rules:
   are an error — merge the ``packages:`` lists.
 * Optional ``taps:`` (list of ``user/repo`` strings) is valid only on
   ``brew`` / ``cask`` blocks. brew.yml taps them before install.
+* Optional ``bypass_disabled: true`` is valid only on ``cask`` blocks.
+  Every package in that block is listed under ``bypass_disabled`` in the
+  result (it stays in the ``cask`` bucket too; brew.yml splits them).
 * Optional ``post_install:`` is a non-empty list of action mappings on a
   provider block. Actions are OS-scoped by which block they sit on
   (put Linux-only tweaks on ``arch:``, not ``all:``). See
@@ -123,6 +133,9 @@ class CatalogError(AnsibleFilterError):
 
 # Homebrew taps are only meaningful for brew/cask.
 TAP_PROVIDERS = {"brew", "cask"}
+
+# Only casks can be installed past an upstream ``disable!``.
+BYPASS_DISABLED_PROVIDERS = {"cask"}
 
 # Keys allowed on each post_install action type (plus the shared ``action``).
 _CHMOD_KEYS = {"action", "path", "mode", "optional"}
@@ -314,6 +327,7 @@ def _ingest_provider_block(
     buckets: dict[str, list[str]],
     tap_buckets: dict[str, list[str]],
     post_install: list[dict[str, Any]],
+    bypass_disabled: list[str],
 ) -> None:
     if not isinstance(block, dict):
         raise CatalogError(
@@ -349,6 +363,32 @@ def _ingest_provider_block(
     buckets.setdefault(provider, []).extend(packages)
     _ingest_taps(name, target_os, provider, block, tap_buckets)
     _ingest_post_install(name, target_os, block, post_install)
+    _ingest_bypass_disabled(name, target_os, provider, block, bypass_disabled)
+
+
+def _ingest_bypass_disabled(
+    name: str,
+    target_os: str,
+    provider: str,
+    block: dict[str, Any],
+    bypass_disabled: list[str],
+) -> None:
+    flag = block.get("bypass_disabled")
+    if flag is None:
+        return
+    if not isinstance(flag, bool):
+        raise CatalogError(
+            f"Catalog entry '{name}'.{target_os}.bypass_disabled must be a "
+            f"boolean, got {flag!r}."
+        )
+    if provider not in BYPASS_DISABLED_PROVIDERS:
+        raise CatalogError(
+            f"Catalog entry '{name}'.{target_os} has 'bypass_disabled' but "
+            f"provider {provider!r} does not support it (only "
+            f"{sorted(BYPASS_DISABLED_PROVIDERS)})."
+        )
+    if flag:
+        bypass_disabled.extend(block["packages"])
 
 
 def _validate_mise_spec(name: str, target_os: str, spec: str) -> None:
@@ -477,6 +517,7 @@ def _resolve_one(
     buckets: dict[str, list[str]],
     tap_buckets: dict[str, list[str]],
     post_install: list[dict[str, Any]],
+    bypass_disabled: list[str],
 ) -> None:
     entry = catalog.get(name)
     if entry is None:
@@ -526,7 +567,8 @@ def _resolve_one(
                 seen_providers.add(provider)
         # Label errors with the OS being resolved, even for all: blocks.
         _ingest_provider_block(
-            name, target_os, block, buckets, tap_buckets, post_install
+            name, target_os, block, buckets, tap_buckets, post_install,
+            bypass_disabled,
         )
 
 
@@ -548,8 +590,8 @@ def resolve_catalog(
 
     Returns:
         ``{"packages": {provider: [pkg, ...]}, "taps": {provider: [tap, ...]},
-        "post_install": [action, ...]}`` with package/tap lists deduped and
-        sorted. ``post_install`` preserves catalog order and drops exact
+        "post_install": [action, ...], "bypass_disabled": [cask, ...]}`` with
+        package/tap/bypass lists deduped and sorted. ``post_install`` preserves catalog order and drops exact
         duplicate action dicts.
     """
     if apps is None:
@@ -576,6 +618,7 @@ def resolve_catalog(
     buckets: dict[str, list[str]] = {}
     tap_buckets: dict[str, list[str]] = {}
     post_install: list[dict[str, Any]] = []
+    bypass_disabled: list[str] = []
     for app in apps:
         if not isinstance(app, str) or not app:
             raise CatalogError(
@@ -589,6 +632,7 @@ def resolve_catalog(
             buckets,
             tap_buckets,
             post_install,
+            bypass_disabled,
         )
 
     deduped_post_install: list[dict[str, Any]] = []
@@ -600,6 +644,7 @@ def resolve_catalog(
         "packages": {provider: sorted(set(pkgs)) for provider, pkgs in buckets.items()},
         "taps": {provider: sorted(set(taps)) for provider, taps in tap_buckets.items()},
         "post_install": deduped_post_install,
+        "bypass_disabled": sorted(set(bypass_disabled)),
     }
 
 

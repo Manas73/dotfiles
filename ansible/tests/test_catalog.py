@@ -136,6 +136,65 @@ class ResolveCatalogTests(unittest.TestCase):
         self.assertEqual(resolved["packages"], {"brew": ["fresh-editor"]})
         self.assertEqual(resolved["taps"], {"brew": ["sinelaw/fresh"]})
 
+    def test_bypass_disabled_collects_cask_packages(self):
+        catalog = {
+            "alacritty": {
+                "arch": {"provider": "pacman", "packages": ["alacritty"]},
+                "darwin": {
+                    "provider": "cask",
+                    "packages": ["alacritty"],
+                    "bypass_disabled": True,
+                },
+            },
+            "kitty": {"darwin": {"provider": "cask", "packages": ["kitty"]}},
+        }
+        darwin = resolve(["alacritty", "kitty"], catalog, "darwin", "brew")
+        self.assertEqual(darwin["packages"], {"cask": ["alacritty", "kitty"]})
+        self.assertEqual(darwin["bypass_disabled"], ["alacritty"])
+        arch = resolve(["alacritty"], catalog)
+        self.assertEqual(arch["bypass_disabled"], [])
+
+    def test_bypass_disabled_false_is_ignored(self):
+        catalog = {
+            "kitty": {
+                "darwin": {
+                    "provider": "cask",
+                    "packages": ["kitty"],
+                    "bypass_disabled": False,
+                }
+            }
+        }
+        resolved = resolve(["kitty"], catalog, "darwin", "brew")
+        self.assertEqual(resolved["bypass_disabled"], [])
+
+    def test_bypass_disabled_rejected_on_non_cask(self):
+        catalog = {
+            "jq": {
+                "darwin": {
+                    "provider": "brew",
+                    "packages": ["jq"],
+                    "bypass_disabled": True,
+                }
+            }
+        }
+        with self.assertRaises(CatalogError) as ctx:
+            resolve(["jq"], catalog, "darwin", "brew")
+        self.assertIn("does not support it", str(ctx.exception))
+
+    def test_bypass_disabled_must_be_bool(self):
+        catalog = {
+            "kitty": {
+                "darwin": {
+                    "provider": "cask",
+                    "packages": ["kitty"],
+                    "bypass_disabled": "yes",
+                }
+            }
+        }
+        with self.assertRaises(CatalogError) as ctx:
+            resolve(["kitty"], catalog, "darwin", "brew")
+        self.assertIn("must be a boolean", str(ctx.exception))
+
     def test_mise_default_provider_is_valid(self):
         # default_provider is still validated against VALID_PROVIDERS even
         # though it is not used for fall-through.

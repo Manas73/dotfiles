@@ -46,3 +46,7 @@ packages_aur_yay_install_args:
 # Missing brew is installed with the official NONINTERACTIVE script.
 packages_brew_path: ""
 packages_brew_update: true
+
+# Local tap that holds patched copies of upstream-disabled casks
+# (catalog `bypass_disabled: true`). Created and trusted on demand.
+packages_brew_bypass_tap: local/bypass-disabled

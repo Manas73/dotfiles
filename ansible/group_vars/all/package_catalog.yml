@@ -11,6 +11,8 @@
 #
 # Optional on a provider block:
 #   taps:         Homebrew taps (brew/cask only)
+#   bypass_disabled: true to install a cask upstream marked `disable!`
+#                 (cask only; installed from a patched local tap)
 #   post_install: typed actions run after the provider installs
 #                 (chmod, desktop_exec, …)
 #
