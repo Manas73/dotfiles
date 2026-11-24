@@ -367,6 +367,12 @@ package_catalog:
       provider: pacman
       packages: [iptables-nft]
 
+  iruka:
+    darwin:
+      provider: cask
+      packages: [iruka]
+      taps: [dorienh/iruka]
+
   jq:
     all:
       provider: mise

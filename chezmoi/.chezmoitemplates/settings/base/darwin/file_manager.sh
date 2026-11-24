@@ -1,1 +1,1 @@
-open ~
+open -a Iruka ~
