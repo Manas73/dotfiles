@@ -67,6 +67,7 @@ profiles_catalog:
       - docker
       - gitkraken
       - grok-build
+      - k6
       - kubernetes
       - lmstudio
       - mosh

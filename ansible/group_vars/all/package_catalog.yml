@@ -378,6 +378,11 @@ package_catalog:
       provider: mise
       packages: ["jq@latest"]
 
+  k6:
+    all:
+      provider: mise
+      packages: ["k6@latest"]
+
   kanata:
     arch:
       provider: aur
