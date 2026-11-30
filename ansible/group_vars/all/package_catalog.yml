@@ -709,6 +709,11 @@ package_catalog:
       provider: aur
       packages: [selectdefaultapplication-git]
 
+  shimo:
+    darwin:
+      provider: cask
+      packages: [shimo]
+
   slack:
     arch:
       provider: aur
