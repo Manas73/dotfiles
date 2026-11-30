@@ -3,104 +3,104 @@
 lockfile_version = 2
 
 [[tools.atuin]]
-version = "18.24.8"
+version = "18.25.1"
 backend = "aqua:atuinsh/atuin"
-specifiers = ["18.24.8"]
+specifiers = ["18.25.1"]
 
 [tools.atuin."platforms.linux-arm64"]
-checksum = "sha256:98f643d576b236e7ea6b1232dc2761d8469a4eed619cabd9eb1b9dc38a788e90"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.24.8/atuin-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/741927121"
+checksum = "sha256:19713ba9447f6429412c349379a62b98f519bc311b38c31c95c06bdbfceb4ed8"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455323"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.linux-arm64-musl"]
-checksum = "sha256:e058ab045e9a694e709a23fb87bb55a8737e98dfda9752cb33ea5e9f70c32a13"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.24.8/atuin-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/741927122"
+checksum = "sha256:a76aff915be408f15eca033dfbd555bb8d1237e83b09562f7481636f7894555f"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455319"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.linux-x64"]
-checksum = "sha256:7433290f39b6c4fc9ec44f4fb0ebfbc5a574a81d4234b9a7d39741f24794edbd"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.24.8/atuin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/741927279"
+checksum = "sha256:bd586c8c5ba631c3e545b1665fdd0bfc1d8aa4954e6b6a488dc712c8d8a89f10"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455537"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.linux-x64-baseline"]
-checksum = "sha256:7433290f39b6c4fc9ec44f4fb0ebfbc5a574a81d4234b9a7d39741f24794edbd"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.24.8/atuin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/741927279"
+checksum = "sha256:bd586c8c5ba631c3e545b1665fdd0bfc1d8aa4954e6b6a488dc712c8d8a89f10"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455537"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.linux-x64-musl"]
-checksum = "sha256:f8dfc3f9d27cadc2e2c9d489394ef7c568291e2382a4d184865701bf1a4ac30a"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.24.8/atuin-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/741927292"
+checksum = "sha256:f2bc97588d5aa91f49b992298544e13776df044cb4baf606875c7cc8444e9e00"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455551"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:f8dfc3f9d27cadc2e2c9d489394ef7c568291e2382a4d184865701bf1a4ac30a"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.24.8/atuin-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/741927292"
+checksum = "sha256:f2bc97588d5aa91f49b992298544e13776df044cb4baf606875c7cc8444e9e00"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455551"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.macos-arm64"]
-checksum = "sha256:1c33bb672cf09eecf595578ad3136e415a3e54eb34de92247f637d1fa9eae688"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.24.8/atuin-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/741927123"
+checksum = "sha256:c2d94ae74da55c644de08ce3eedb0abd5f4a32340f3e9b8e2dade29764ac524c"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455322"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.windows-x64"]
-checksum = "sha256:f6ff4e13feed0e49853618ab5f1ec849ccbb34dcab2df711c85d5f0333d8e717"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.24.8/atuin-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/741927272"
+checksum = "sha256:8c1a4c51251fd79f93551dcb66d23e8e34b3d49df56e47dbf853418cfadc167a"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455517"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.windows-x64-baseline"]
-checksum = "sha256:f6ff4e13feed0e49853618ab5f1ec849ccbb34dcab2df711c85d5f0333d8e717"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.24.8/atuin-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/741927272"
+checksum = "sha256:8c1a4c51251fd79f93551dcb66d23e8e34b3d49df56e47dbf853418cfadc167a"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455517"
 provenance = "github-attestations"
 
 [[tools.aws-cli]]
-version = "2.40.3"
+version = "2.42.3"
 backend = "aqua:aws/aws-cli"
-specifiers = ["2.40.3"]
+specifiers = ["2.42.3"]
 
 [tools.aws-cli."platforms.linux-arm64"]
-checksum = "sha256:4c5f080c6c294eb0da77734c4520f5b5089cf45a4ee757ca34ddf7f9e512e66a"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.40.3.zip"
+checksum = "sha256:7c512283f5293c6fb0832ad648198993185889b22ea8b19bcd04c153dabc8643"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.42.3.zip"
 
 [tools.aws-cli."platforms.linux-arm64-musl"]
-checksum = "sha256:4c5f080c6c294eb0da77734c4520f5b5089cf45a4ee757ca34ddf7f9e512e66a"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.40.3.zip"
+checksum = "sha256:7c512283f5293c6fb0832ad648198993185889b22ea8b19bcd04c153dabc8643"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.42.3.zip"
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "sha256:4770c06c4ecfc8ba94b60d89e6c7018ab7ea2cf5341b1ef05f6f93c5d6e8b705"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.40.3.zip"
+checksum = "sha256:09a4a71458061ce4e6e8c1ddbeb5d128c219ef7c9906b7b92c3b542944c025c8"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.3.zip"
 
 [tools.aws-cli."platforms.linux-x64-baseline"]
-checksum = "sha256:4770c06c4ecfc8ba94b60d89e6c7018ab7ea2cf5341b1ef05f6f93c5d6e8b705"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.40.3.zip"
+checksum = "sha256:09a4a71458061ce4e6e8c1ddbeb5d128c219ef7c9906b7b92c3b542944c025c8"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.3.zip"
 
 [tools.aws-cli."platforms.linux-x64-musl"]
-checksum = "sha256:4770c06c4ecfc8ba94b60d89e6c7018ab7ea2cf5341b1ef05f6f93c5d6e8b705"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.40.3.zip"
+checksum = "sha256:09a4a71458061ce4e6e8c1ddbeb5d128c219ef7c9906b7b92c3b542944c025c8"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.3.zip"
 
 [tools.aws-cli."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:4770c06c4ecfc8ba94b60d89e6c7018ab7ea2cf5341b1ef05f6f93c5d6e8b705"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.40.3.zip"
+checksum = "sha256:09a4a71458061ce4e6e8c1ddbeb5d128c219ef7c9906b7b92c3b542944c025c8"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.3.zip"
 
 [tools.aws-cli."platforms.macos-arm64"]
-checksum = "blake3:4ef0dc2c2a62870b941c96107ee833ac8d6555b2bfe02174b027f616b23e1c3d"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.40.3.pkg"
+checksum = "blake3:6220c0d64f46ee78f05c30a63985b62d3ee7259f9e422a8b7c2dac9e2edda196"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.3.pkg"
 
 [tools.aws-cli."platforms.macos-x64"]
-checksum = "sha256:be032742ff205f7f2d7c189010bbb1f3891d0a67be0b1df0fe9d3e7f5fc5ad30"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.40.3.pkg"
+checksum = "sha256:d98091b3a3d170fa7f9e24c5594a9664aff6dbf048cdd588bfe043e27b3ad239"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.3.pkg"
 
 [tools.aws-cli."platforms.macos-x64-baseline"]
-checksum = "sha256:be032742ff205f7f2d7c189010bbb1f3891d0a67be0b1df0fe9d3e7f5fc5ad30"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.40.3.pkg"
+checksum = "sha256:d98091b3a3d170fa7f9e24c5594a9664aff6dbf048cdd588bfe043e27b3ad239"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.3.pkg"
 
 [[tools.bat]]
 version = "0.26.1"
@@ -174,53 +174,53 @@ url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_
 url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323549116"
 
 [[tools.bun]]
-version = "1.4.4"
+version = "1.4.5"
 backend = "core:bun"
-specifiers = ["1.4.4"]
+specifiers = ["1.4.5"]
 
 [tools.bun."platforms.linux-arm64"]
-checksum = "sha256:baa6bb36f51d6e58561e02bbea825038a9df454f673d6d776e8bbf86f8c7850e"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-aarch64.zip"
+checksum = "sha256:18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip"
 
 [tools.bun."platforms.linux-arm64-musl"]
-checksum = "sha256:57f01b02ac7113c61c935f28f38c2eab849e3c970dab21f8b640a87b1ef65009"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-aarch64-musl.zip"
+checksum = "sha256:d655765d3a0c0fdf707e27c7aa1a4f2c84f1bbc1f759db7e6e3d3c5be414396c"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64-musl.zip"
 
 [tools.bun."platforms.linux-x64"]
-checksum = "sha256:bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64.zip"
+checksum = "sha256:94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip"
 
 [tools.bun."platforms.linux-x64-baseline"]
-checksum = "sha256:e0446eb55995772eb9894bebae9a6be368d985a8b9271ee124486f9946eedd76"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64-baseline.zip"
+checksum = "sha256:dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-baseline.zip"
 
 [tools.bun."platforms.linux-x64-musl"]
-checksum = "sha256:a5a8ccc5e74dcb883fe974f125a7bdb3b41e5195ed1b870e73f17effd3eb2b2d"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64-musl.zip"
+checksum = "sha256:9b6bdba1fa0914b6adfe48e4438212e2c106d9199b77ba642a9b8a3968a49a59"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl.zip"
 
 [tools.bun."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:6e9c37098b293920aed28bfb51ab240e26d23bfdd9bbfecb3ad428ac166549bc"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64-musl-baseline.zip"
+checksum = "sha256:96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip"
 
 [tools.bun."platforms.macos-arm64"]
-checksum = "sha256:c240d7f0ccb90c263a849fcdb09b7ee62630d921348ed6aafda86b9d577bc510"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-darwin-aarch64.zip"
+checksum = "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
 
 [tools.bun."platforms.macos-x64"]
-checksum = "sha256:50a3491f73abc2fe81673171a85762d3bc2cc1680ccecadd983de99adf77977e"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-darwin-x64.zip"
+checksum = "sha256:a4972e778cce4b6a194d7d289f326aa61576d71d80b7a53e9da2f3739566e5fd"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64.zip"
 
 [tools.bun."platforms.macos-x64-baseline"]
-checksum = "sha256:d4a155adfbfd09155eb3ba05c9e3a544f39297d7a68616d3c7759f67ab5c47dc"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-darwin-x64-baseline.zip"
+checksum = "sha256:fb0121739a7e80e7511b6bfe4d2116422b48ba18a013acadef0c425348e95891"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64-baseline.zip"
 
 [tools.bun."platforms.windows-x64"]
-checksum = "sha256:cd2c0fccc78f3ede1f50ca827a15f063eda13d4d150a3d0674f4f6e323d864a5"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-windows-x64.zip"
+checksum = "sha256:815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64.zip"
 
 [tools.bun."platforms.windows-x64-baseline"]
-checksum = "sha256:0f20ce6674d4f2dbcc8c5d59fdf99f7ba45f8c3b367e0f5781cbfa30a1c78d99"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-windows-x64-baseline.zip"
+checksum = "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1d4b"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
 
 [[tools.chezmoi]]
 version = "2.74.0"
@@ -294,74 +294,74 @@ url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/69849524
 provenance = "cosign"
 
 [[tools.claude-code]]
-version = "2.1.325"
+version = "2.1.332"
 backend = "aqua:anthropics/claude-code"
-specifiers = ["2.1.325"]
+specifiers = ["2.1.332"]
 
 [tools.claude-code."platforms.linux-arm64"]
-checksum = "sha256:2abe2bea8b802190a303f335b0fd09f95eb775457e99df5a4778b09dfab6bbd6"
+checksum = "sha256:e9378099be748c8dd473884ec47cf8eea5dfcc3ae70cfaeba2695d06846d28f2"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018489"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036289"
 
 [tools.claude-code."platforms.linux-arm64-musl"]
-checksum = "sha256:e2e584d57c80de163b4f31f8dd82109cce1c3f7dcf9b542cddc705ad21d98737"
+checksum = "sha256:4c06188bf07f158fa3abcbb42332ee295b2bec5ae910fd9990c1b6a8301435ee"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018488"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036290"
 
 [tools.claude-code."platforms.linux-x64"]
-checksum = "sha256:9686b0fb1eefbd7f2cc1f53f932516c29cd605e9d976223323a6c6e9a4c9c7fe"
+checksum = "sha256:cab5bc60de00f7238b7974d281db4c177385490744ee44b329f6509e1606ca3c"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018803"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036647"
 
 [tools.claude-code."platforms.linux-x64-baseline"]
-checksum = "sha256:9686b0fb1eefbd7f2cc1f53f932516c29cd605e9d976223323a6c6e9a4c9c7fe"
+checksum = "sha256:cab5bc60de00f7238b7974d281db4c177385490744ee44b329f6509e1606ca3c"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018803"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036647"
 
 [tools.claude-code."platforms.linux-x64-musl"]
-checksum = "sha256:ba798cbed37b7b108cc5898dee27320321eb7e4717081b7ea611c907d2bab3ff"
+checksum = "sha256:d1051affbf07ea5073390ca58ca2b8851fa6bbe17824673bef344280e7d28c24"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018492"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036294"
 
 [tools.claude-code."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:ba798cbed37b7b108cc5898dee27320321eb7e4717081b7ea611c907d2bab3ff"
+checksum = "sha256:d1051affbf07ea5073390ca58ca2b8851fa6bbe17824673bef344280e7d28c24"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018492"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036294"
 
 [tools.claude-code."platforms.macos-arm64"]
-checksum = "sha256:b0dc23f2d8c3ef55b2b22f03ef204e98b06b22b6c51a15b66d263b13442c4e03"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018486"
+checksum = "sha256:96d9c674ec1da19b96d1f143129f1a032f65b5991421aeac8d2f1bd4c3881c69"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036291"
 
 [tools.claude-code."platforms.macos-x64"]
-checksum = "sha256:ea9d1cf6cc3284450208f0e7045849022b6da558000d6f0699d96515f0fd2a0d"
+checksum = "sha256:be892b18103dbfb5bac905fdfa910d19dde90696b4b5ac7854f343b5bce5a2de"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018499"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036288"
 
 [tools.claude-code."platforms.macos-x64-baseline"]
-checksum = "sha256:ea9d1cf6cc3284450208f0e7045849022b6da558000d6f0699d96515f0fd2a0d"
+checksum = "sha256:be892b18103dbfb5bac905fdfa910d19dde90696b4b5ac7854f343b5bce5a2de"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018499"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036288"
 
 [tools.claude-code."platforms.windows-x64"]
-checksum = "sha256:682cfcfe2f5ea528b53aa1e85e797061cce72b0c6b42b023f0ef64963d10304a"
+checksum = "sha256:eafee4d453b21d5b4bd15fd185bf02a47e0144df9b58dabb8f21b56a86a7bee1"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018888"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036669"
 
 [tools.claude-code."platforms.windows-x64-baseline"]
-checksum = "sha256:682cfcfe2f5ea528b53aa1e85e797061cce72b0c6b42b023f0ef64963d10304a"
+checksum = "sha256:eafee4d453b21d5b4bd15fd185bf02a47e0144df9b58dabb8f21b56a86a7bee1"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.325/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/745018888"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036669"
 
 [[tools.cloud-sql-proxy]]
 version = "2.27.0"
@@ -672,53 +672,53 @@ url = "https://github.com/junegunn/fzf/releases/download/v0.75.0/fzf-0.75.0-wind
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590885"
 
 [[tools.gcloud]]
-version = "593.0.0"
+version = "594.0.1"
 backend = "vfox:mise-plugins/vfox-gcloud"
-specifiers = ["593.0.0"]
+specifiers = ["594.0.1"]
 
 [tools.gcloud."platforms.linux-arm64"]
-checksum = "sha256:c98d356e906f13b67b94e7c1c20ccb870e33d39ccb61973481e92cd705b8d8e9"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-linux-arm.tar.gz"
+checksum = "sha256:5431df9d2ba9be5917ee7a1ff6d7c7d2720dfc82690b3f8de4bfacdad093d792"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-linux-arm.tar.gz"
 
 [tools.gcloud."platforms.linux-arm64-musl"]
-checksum = "sha256:c98d356e906f13b67b94e7c1c20ccb870e33d39ccb61973481e92cd705b8d8e9"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-linux-arm.tar.gz"
+checksum = "sha256:5431df9d2ba9be5917ee7a1ff6d7c7d2720dfc82690b3f8de4bfacdad093d792"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-linux-arm.tar.gz"
 
 [tools.gcloud."platforms.linux-x64"]
-checksum = "sha256:e36f240c5d6ddeaec2d0fb348c2d3b0f98a849dd74be59ff6e0f2f534c506a58"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:5f8cd9fade09784bde9e15dcfac29736e1a8041e43e5e6a2d8e5f12fd28a828b"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.linux-x64-baseline"]
-checksum = "sha256:e36f240c5d6ddeaec2d0fb348c2d3b0f98a849dd74be59ff6e0f2f534c506a58"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:5f8cd9fade09784bde9e15dcfac29736e1a8041e43e5e6a2d8e5f12fd28a828b"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.linux-x64-musl"]
-checksum = "sha256:e36f240c5d6ddeaec2d0fb348c2d3b0f98a849dd74be59ff6e0f2f534c506a58"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:5f8cd9fade09784bde9e15dcfac29736e1a8041e43e5e6a2d8e5f12fd28a828b"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:e36f240c5d6ddeaec2d0fb348c2d3b0f98a849dd74be59ff6e0f2f534c506a58"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:5f8cd9fade09784bde9e15dcfac29736e1a8041e43e5e6a2d8e5f12fd28a828b"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.macos-arm64"]
-checksum = "sha256:71d6aa2b2b21494ad5538d0e5104ff3bb123d55f5a2ff0da6c58f87459a6b6af"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-darwin-arm.tar.gz"
+checksum = "sha256:59946bbb55612b3c77f1facabda2173fcd7b48fe9131e8a111a77702215e8fc2"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-darwin-arm.tar.gz"
 
 [tools.gcloud."platforms.macos-x64"]
-checksum = "sha256:49d3325ac25bc71209104d382cdfaa2904cf52822f63a3f283825d4e988f30a8"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-darwin-x86_64.tar.gz"
+checksum = "sha256:45e6030663f88c0fc39efed6123bf78a0f00d35fdd1f0d630e2a4df9e538bc2f"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-darwin-x86_64.tar.gz"
 
 [tools.gcloud."platforms.macos-x64-baseline"]
-checksum = "sha256:49d3325ac25bc71209104d382cdfaa2904cf52822f63a3f283825d4e988f30a8"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-darwin-x86_64.tar.gz"
+checksum = "sha256:45e6030663f88c0fc39efed6123bf78a0f00d35fdd1f0d630e2a4df9e538bc2f"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-darwin-x86_64.tar.gz"
 
 [tools.gcloud."platforms.windows-x64"]
-checksum = "sha256:8fbdc9d644ffdd25a7f515c2643edc87100d3d48be9d3aa635454f6d7fb6a53c"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-windows-x86_64-bundled-python.zip"
+checksum = "sha256:9612ee5a32a13e917fda84a0dce8028264c3fec1e8ca2738d1d43c312c675332"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-windows-x86_64-bundled-python.zip"
 
 [tools.gcloud."platforms.windows-x64-baseline"]
-checksum = "sha256:8fbdc9d644ffdd25a7f515c2643edc87100d3d48be9d3aa635454f6d7fb6a53c"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-593.0.0-windows-x86_64-bundled-python.zip"
+checksum = "sha256:9612ee5a32a13e917fda84a0dce8028264c3fec1e8ca2738d1d43c312c675332"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-windows-x86_64-bundled-python.zip"
 
 [[tools.ghq]]
 version = "1.12.0"
@@ -868,74 +868,74 @@ url = "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-windo
 url_api = "https://api.github.com/repos/git-lfs/git-lfs/releases/assets/666389255"
 
 [[tools."github:facebook/pyrefly"]]
-version = "1.4.1"
+version = "1.5.0"
 backend = "github:facebook/pyrefly"
-specifiers = ["1.4.1"]
+specifiers = ["1.5.0"]
 
 [tools."github:facebook/pyrefly"."platforms.linux-arm64"]
-checksum = "sha256:22a6f933757438682ada3fa57c228a9d60f0788a1742e45ed91ee7b743970386"
+checksum = "sha256:352e46f708963b23545a009a23c2f4e471e14f8d1bf08c0900e1e08b346893b5"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711828507"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723464"
 
 [tools."github:facebook/pyrefly"."platforms.linux-arm64-musl"]
-checksum = "sha256:e689804431d3419b2e342c0f0fa7a429273be4910d5fe32c5c26ec4d6d5fbc68"
+checksum = "sha256:0dbaeca00d082189eb5641fb787ff11ec497f310651fd0f2bc44ed6bb42429c3"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711832593"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723472"
 
 [tools."github:facebook/pyrefly"."platforms.linux-x64"]
-checksum = "sha256:8cc0089dc3bc45c1126693fafe5779db109de94c41d247f3e10aab6ddcfd4c3b"
+checksum = "sha256:9ed9fe93a035c94aaf0934ec4246955b340d13031b01731b4d30091a19a5138c"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711822672"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723566"
 
 [tools."github:facebook/pyrefly"."platforms.linux-x64-baseline"]
-checksum = "sha256:8cc0089dc3bc45c1126693fafe5779db109de94c41d247f3e10aab6ddcfd4c3b"
+checksum = "sha256:9ed9fe93a035c94aaf0934ec4246955b340d13031b01731b4d30091a19a5138c"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711822672"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723566"
 
 [tools."github:facebook/pyrefly"."platforms.linux-x64-musl"]
-checksum = "sha256:254275403d5312541a7d3b57f6a466f6c47c61fcae4aa6c53eb2259dabf94a02"
+checksum = "sha256:b5c01c39fd089cb1f45b9b7553d1dbfd21644b23ca5721e16f29c32631659ee1"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-linux-x86_64-musl.tar.gz"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711831443"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-linux-x86_64-musl.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723561"
 
 [tools."github:facebook/pyrefly"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:254275403d5312541a7d3b57f6a466f6c47c61fcae4aa6c53eb2259dabf94a02"
+checksum = "sha256:b5c01c39fd089cb1f45b9b7553d1dbfd21644b23ca5721e16f29c32631659ee1"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-linux-x86_64-musl.tar.gz"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711831443"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-linux-x86_64-musl.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723561"
 
 [tools."github:facebook/pyrefly"."platforms.macos-arm64"]
-checksum = "sha256:c3bed7f4777e4727b0a16833ea1e7cdbae0a9ba7b9f274c8c99a59a13ea378bc"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711845472"
+checksum = "sha256:c8637fd8ef859facbe70a647ce77fa82b26394d49b5f37c0246fb22b7b5b265e"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723590"
 
 [tools."github:facebook/pyrefly"."platforms.macos-x64"]
-checksum = "sha256:fbe1fe0da29556696df812d9099c03bbc744c63aa4dc671bde37806d31434e64"
+checksum = "sha256:c2d00f7da3755199b3c0a758944c12f960f73f6c7891a0ed4e602fe38d9868c5"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-macos-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711864469"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-macos-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723625"
 
 [tools."github:facebook/pyrefly"."platforms.macos-x64-baseline"]
-checksum = "sha256:fbe1fe0da29556696df812d9099c03bbc744c63aa4dc671bde37806d31434e64"
+checksum = "sha256:c2d00f7da3755199b3c0a758944c12f960f73f6c7891a0ed4e602fe38d9868c5"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-macos-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711864469"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-macos-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723625"
 
 [tools."github:facebook/pyrefly"."platforms.windows-x64"]
-checksum = "sha256:5a90780dbb78faad27bab4ce6e14f5ae0065e0aa3a46f5542c62ad62533c5c3b"
+checksum = "sha256:c1dcc29d7b47eb9c2c251d2e1f0e7fbb7116c1e7e238b85db94c588b819db306"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-windows-x86_64.zip"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711839774"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723685"
 
 [tools."github:facebook/pyrefly"."platforms.windows-x64-baseline"]
-checksum = "sha256:5a90780dbb78faad27bab4ce6e14f5ae0065e0aa3a46f5542c62ad62533c5c3b"
+checksum = "sha256:c1dcc29d7b47eb9c2c251d2e1f0e7fbb7116c1e7e238b85db94c588b819db306"
 checksum_source = "mise-versions"
-url = "https://github.com/facebook/pyrefly/releases/download/1.4.1/pyrefly-windows-x86_64.zip"
-url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/711839774"
+url = "https://github.com/facebook/pyrefly/releases/download/1.5.0/pyrefly-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/facebook/pyrefly/releases/assets/765723685"
 
 [[tools."github:gastownhall/beads"]]
 version = "1.3.4"
@@ -1129,53 +1129,53 @@ checksum = "sha256:f26081f438319757f8a1b46d7d0b2c5ec7583d4038e485e0aa725cfde7885
 url = "https://dl.google.com/go/go1.27.3.windows-amd64.zip"
 
 [[tools.grok]]
-version = "1.0.77"
+version = "1.0.92"
 backend = "http:grok"
-specifiers = ["1.0.77"]
+specifiers = ["1.0.92"]
 
 [tools.grok."platforms.linux-arm64"]
-checksum = "sha256:b30eee14a656124ef3c9da8577b5e783ef2cffabeb2b679c5c49633e77eed574"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-linux-aarch64"
+checksum = "sha256:8c74f1dc6cdc1befff6b9faada06bec4cf6759d04f2a60cdc28ece5ff696b44f"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-aarch64"
 
 [tools.grok."platforms.linux-arm64-musl"]
-checksum = "sha256:b30eee14a656124ef3c9da8577b5e783ef2cffabeb2b679c5c49633e77eed574"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-linux-aarch64"
+checksum = "sha256:8c74f1dc6cdc1befff6b9faada06bec4cf6759d04f2a60cdc28ece5ff696b44f"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-aarch64"
 
 [tools.grok."platforms.linux-x64"]
-checksum = "sha256:b702950aa5827d855e493278ab6215a4e0f5bceb5bba6c6243a9f55cdd143b0a"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-linux-x86_64"
+checksum = "sha256:add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-x86_64"
 
 [tools.grok."platforms.linux-x64-baseline"]
-checksum = "sha256:b702950aa5827d855e493278ab6215a4e0f5bceb5bba6c6243a9f55cdd143b0a"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-linux-x86_64"
+checksum = "sha256:add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-x86_64"
 
 [tools.grok."platforms.linux-x64-musl"]
-checksum = "sha256:b702950aa5827d855e493278ab6215a4e0f5bceb5bba6c6243a9f55cdd143b0a"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-linux-x86_64"
+checksum = "sha256:add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-x86_64"
 
 [tools.grok."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:b702950aa5827d855e493278ab6215a4e0f5bceb5bba6c6243a9f55cdd143b0a"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-linux-x86_64"
+checksum = "sha256:add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-x86_64"
 
 [tools.grok."platforms.macos-arm64"]
-checksum = "blake3:1211379b43551f521d99645daa2d1c20962bf54a20176fbf0949558571b6045f"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-macos-aarch64"
+checksum = "blake3:54cafe931725fca1d66ea440a3777d475b3987b4268a270787afd805625c8249"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-macos-aarch64"
 
 [tools.grok."platforms.macos-x64"]
-checksum = "sha256:7728f79ea713ae67a4fa4736dcf808f6b386d9642202aea1df695073fa56675a"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-macos-x86_64"
+checksum = "sha256:66b7a3ef1d647280ac649b68d89b5a3d4800b1ae9df76707c011e2d400858ea9"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-macos-x86_64"
 
 [tools.grok."platforms.macos-x64-baseline"]
-checksum = "sha256:7728f79ea713ae67a4fa4736dcf808f6b386d9642202aea1df695073fa56675a"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-macos-x86_64"
+checksum = "sha256:66b7a3ef1d647280ac649b68d89b5a3d4800b1ae9df76707c011e2d400858ea9"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-macos-x86_64"
 
 [tools.grok."platforms.windows-x64"]
-checksum = "sha256:6b757512d240a6439535ca75aad039e581d00f17ba8e937112fd0dbaadf1bc81"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-windows-x86_64.exe"
+checksum = "sha256:060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-windows-x86_64.exe"
 
 [tools.grok."platforms.windows-x64-baseline"]
-checksum = "sha256:6b757512d240a6439535ca75aad039e581d00f17ba8e937112fd0dbaadf1bc81"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.77-windows-x86_64.exe"
+checksum = "sha256:060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-windows-x86_64.exe"
 
 [[tools.jq]]
 version = "1.8.2"
@@ -1247,6 +1247,76 @@ checksum = "sha256:a6fc67fedaf9128a3309a1e2ebb8b986aeccf70122ee46d2cb4849e423f0c
 url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-windows-amd64.exe"
 url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012788"
 provenance = "github-attestations"
+
+[[tools.k6]]
+version = "2.4.0"
+backend = "aqua:grafana/k6"
+specifiers = ["2.4.0"]
+
+[tools.k6."platforms.linux-arm64"]
+checksum = "sha256:7bb415f59d81ad649a86f6da6b3e1bd2e4e64e84909deef13e9bca70608abccb"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591234"
+
+[tools.k6."platforms.linux-arm64-musl"]
+checksum = "sha256:7bb415f59d81ad649a86f6da6b3e1bd2e4e64e84909deef13e9bca70608abccb"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591234"
+
+[tools.k6."platforms.linux-x64"]
+checksum = "sha256:5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591241"
+
+[tools.k6."platforms.linux-x64-baseline"]
+checksum = "sha256:5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591241"
+
+[tools.k6."platforms.linux-x64-musl"]
+checksum = "sha256:5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591241"
+
+[tools.k6."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591241"
+
+[tools.k6."platforms.macos-arm64"]
+checksum = "sha256:5715745adf4e5ebc92965b26b7785e54e685a370466448cb587b383330a24f20"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-macos-arm64.zip"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591338"
+
+[tools.k6."platforms.macos-x64"]
+checksum = "sha256:e4ab42bf4546fb13d54008dee1d018a37ff74f74536da27496c12cc1dfedfd59"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-macos-amd64.zip"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591271"
+
+[tools.k6."platforms.macos-x64-baseline"]
+checksum = "sha256:e4ab42bf4546fb13d54008dee1d018a37ff74f74536da27496c12cc1dfedfd59"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-macos-amd64.zip"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591271"
+
+[tools.k6."platforms.windows-x64"]
+checksum = "sha256:aaa90b3afc336faf90172c7addf45c4f41305f6f188e3d564f79466e80ac68e3"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-windows-amd64.zip"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591363"
+
+[tools.k6."platforms.windows-x64-baseline"]
+checksum = "sha256:aaa90b3afc336faf90172c7addf45c4f41305f6f188e3d564f79466e80ac68e3"
+checksum_source = "mise-versions"
+url = "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-windows-amd64.zip"
+url_api = "https://api.github.com/repos/grafana/k6/releases/assets/739591363"
 
 [[tools.lazydocker]]
 version = "0.25.2"
@@ -1488,53 +1558,53 @@ checksum = "sha256:dcc60d59a0746999f99064a01c020445d54d84228c691cdbf25b49ac3b591
 url = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-win-x64.zip"
 
 [[tools.opencode]]
-version = "2.3.0"
+version = "2.4.1"
 backend = "aqua:anomalyco/opencode"
-specifiers = ["2.3.0"]
+specifiers = ["2.4.1"]
 
 [tools.opencode."platforms.linux-arm64"]
-checksum = "sha256:3207fb5cdec448d479242c0f1a14f4f7bdfcad3a79209b5eb8f9003725e93711"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-linux-arm64.tar.gz"
+checksum = "sha256:cb28cf94541aeb62a4b2ea5997a99b5dd6bae595a772f36fbe279299f2032a4f"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-arm64.tar.gz"
 
 [tools.opencode."platforms.linux-arm64-musl"]
-checksum = "sha256:3207fb5cdec448d479242c0f1a14f4f7bdfcad3a79209b5eb8f9003725e93711"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-linux-arm64.tar.gz"
+checksum = "sha256:cb28cf94541aeb62a4b2ea5997a99b5dd6bae595a772f36fbe279299f2032a4f"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-arm64.tar.gz"
 
 [tools.opencode."platforms.linux-x64"]
-checksum = "sha256:fc0f81522aceeabac47693d88389efa2bc517ce74c2c38fd6967819fcc6e4d3b"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-linux-x64.tar.gz"
+checksum = "sha256:9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.linux-x64-baseline"]
-checksum = "sha256:fc0f81522aceeabac47693d88389efa2bc517ce74c2c38fd6967819fcc6e4d3b"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-linux-x64.tar.gz"
+checksum = "sha256:9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.linux-x64-musl"]
-checksum = "sha256:fc0f81522aceeabac47693d88389efa2bc517ce74c2c38fd6967819fcc6e4d3b"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-linux-x64.tar.gz"
+checksum = "sha256:9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:fc0f81522aceeabac47693d88389efa2bc517ce74c2c38fd6967819fcc6e4d3b"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-linux-x64.tar.gz"
+checksum = "sha256:9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.macos-arm64"]
-checksum = "blake3:579557ffeacc385d20e8b4c40a67ecef4398e52f3a5b4b10c0a457331a09fc04"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-darwin-arm64.zip"
+checksum = "blake3:e8ca9b3353262991d318c312a41e698bb6a2d0e63a2b7dca275dbf0c4e2a8098"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-darwin-arm64.zip"
 
 [tools.opencode."platforms.macos-x64"]
-checksum = "sha256:79a4841925e3344d5bb4b000acf6c50b11de301e9047aa9bea9e288e77fe4249"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-darwin-x64.zip"
+checksum = "sha256:a7a4c758a32488138531ab2d82be86e2a1438c35c017664f83daa1d5b63bb82c"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-darwin-x64.zip"
 
 [tools.opencode."platforms.macos-x64-baseline"]
-checksum = "sha256:79a4841925e3344d5bb4b000acf6c50b11de301e9047aa9bea9e288e77fe4249"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-darwin-x64.zip"
+checksum = "sha256:a7a4c758a32488138531ab2d82be86e2a1438c35c017664f83daa1d5b63bb82c"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-darwin-x64.zip"
 
 [tools.opencode."platforms.windows-x64"]
-checksum = "sha256:2e14eee53f4abad803d55fdc472c1b12dc3802d687ae204f81e7908bd2ab1895"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-windows-x64.zip"
+checksum = "sha256:831e00806531fabb184533ef85fead96eb92287cab2d0f21db7daaa494e75083"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-windows-x64.zip"
 
 [tools.opencode."platforms.windows-x64-baseline"]
-checksum = "sha256:2e14eee53f4abad803d55fdc472c1b12dc3802d687ae204f81e7908bd2ab1895"
-url = "https://opencode.ai/files/bin/2.3.0/opencode-windows-x64.zip"
+checksum = "sha256:831e00806531fabb184533ef85fead96eb92287cab2d0f21db7daaa494e75083"
+url = "https://opencode.ai/files/bin/2.4.1/opencode-windows-x64.zip"
 
 [[tools.pre-commit]]
 version = "4.7.0"
@@ -1736,75 +1806,74 @@ url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-x
 url_api = "https://api.github.com/repos/starship/starship/releases/assets/650074470"
 
 [[tools.superfile]]
-version = "1.6.0"
+version = "1.6.1"
 backend = "aqua:yorukot/superfile"
-specifiers = ["1.6.0"]
+specifiers = ["1.6.1"]
 
 [tools.superfile."platforms.linux-arm64"]
-checksum = "sha256:2e8150dab1a139e3a081bd74a9c775155e8d0241c34ae3f8d30817a3df1b8f06"
+checksum = "sha256:643d123cc957b23f871cf9fca873e7bf22452640b8dc0fb87d2bd51722ddf5ed"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-linux-v1.6.0-arm64.tar.gz"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063678"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-linux-v1.6.1-arm64.tar.gz"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772901386"
 
 [tools.superfile."platforms.linux-arm64-musl"]
-checksum = "sha256:2e8150dab1a139e3a081bd74a9c775155e8d0241c34ae3f8d30817a3df1b8f06"
+checksum = "sha256:643d123cc957b23f871cf9fca873e7bf22452640b8dc0fb87d2bd51722ddf5ed"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-linux-v1.6.0-arm64.tar.gz"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063678"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-linux-v1.6.1-arm64.tar.gz"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772901386"
 
 [tools.superfile."platforms.linux-x64"]
-checksum = "sha256:d45b0e95072629a6aa7983a84eedca9cd7a98861e67ef91be1415496e3dda309"
+checksum = "sha256:2ab6872fee8fb2d6d120503f964cc693cf5ce328afedbe3988729593870c570e"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-linux-v1.6.0-amd64.tar.gz"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063702"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-linux-v1.6.1-amd64.tar.gz"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772901207"
 
 [tools.superfile."platforms.linux-x64-baseline"]
-checksum = "sha256:d45b0e95072629a6aa7983a84eedca9cd7a98861e67ef91be1415496e3dda309"
+checksum = "sha256:2ab6872fee8fb2d6d120503f964cc693cf5ce328afedbe3988729593870c570e"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-linux-v1.6.0-amd64.tar.gz"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063702"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-linux-v1.6.1-amd64.tar.gz"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772901207"
 
 [tools.superfile."platforms.linux-x64-musl"]
-checksum = "sha256:d45b0e95072629a6aa7983a84eedca9cd7a98861e67ef91be1415496e3dda309"
+checksum = "sha256:2ab6872fee8fb2d6d120503f964cc693cf5ce328afedbe3988729593870c570e"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-linux-v1.6.0-amd64.tar.gz"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063702"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-linux-v1.6.1-amd64.tar.gz"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772901207"
 
 [tools.superfile."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:d45b0e95072629a6aa7983a84eedca9cd7a98861e67ef91be1415496e3dda309"
+checksum = "sha256:2ab6872fee8fb2d6d120503f964cc693cf5ce328afedbe3988729593870c570e"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-linux-v1.6.0-amd64.tar.gz"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063702"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-linux-v1.6.1-amd64.tar.gz"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772901207"
 
 [tools.superfile."platforms.macos-arm64"]
-checksum = "sha256:131f654e7f8366fd37dbe9363739f8d82e57ff3f632f45963cd233c049cfad2a"
-checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-darwin-v1.6.0-arm64.tar.gz"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063713"
+checksum = "sha256:4d2e4c028b5cc870d0b3afcef88dd501fcf0d4d982ea3301f687ffd446821cb9"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-darwin-v1.6.1-arm64.tar.gz"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772900819"
 
 [tools.superfile."platforms.macos-x64"]
-checksum = "sha256:c08544196ff21fc415ae7cffc800d8400914af647e44eb2613968c09d5868d90"
+checksum = "sha256:506aae6c8fa53c3ddd5816428740cf176fd456d2f67656fdeec92b36a398b673"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-darwin-v1.6.0-amd64.tar.gz"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063718"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-darwin-v1.6.1-amd64.tar.gz"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772900571"
 
 [tools.superfile."platforms.macos-x64-baseline"]
-checksum = "sha256:c08544196ff21fc415ae7cffc800d8400914af647e44eb2613968c09d5868d90"
+checksum = "sha256:506aae6c8fa53c3ddd5816428740cf176fd456d2f67656fdeec92b36a398b673"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-darwin-v1.6.0-amd64.tar.gz"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063718"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-darwin-v1.6.1-amd64.tar.gz"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772900571"
 
 [tools.superfile."platforms.windows-x64"]
-checksum = "sha256:4264a84d38c5d13804960a5da9ea8dedb8a00439e2612d6b8a28699836ed0143"
+checksum = "sha256:dd7156c51bbbba7a0a0d1fcb10ebf60560762c4917729c40450641e27e2cb7c5"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-windows-v1.6.0-amd64.zip"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063664"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-windows-v1.6.1-amd64.zip"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772901544"
 
 [tools.superfile."platforms.windows-x64-baseline"]
-checksum = "sha256:4264a84d38c5d13804960a5da9ea8dedb8a00439e2612d6b8a28699836ed0143"
+checksum = "sha256:dd7156c51bbbba7a0a0d1fcb10ebf60560762c4917729c40450641e27e2cb7c5"
 checksum_source = "mise-versions"
-url = "https://github.com/yorukot/superfile/releases/download/v1.6.0/superfile-windows-v1.6.0-amd64.zip"
-url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/441063664"
+url = "https://github.com/yorukot/superfile/releases/download/v1.6.1/superfile-windows-v1.6.1-amd64.zip"
+url_api = "https://api.github.com/repos/yorukot/superfile/releases/assets/772901544"
 
 [[tools.television]]
 version = "0.15.9"
@@ -1949,74 +2018,74 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/704009796"
 provenance = "github-attestations"
 
 [[tools.zellij]]
-version = "0.46.0"
+version = "0.46.1"
 backend = "aqua:zellij-org/zellij"
-specifiers = ["0.46.0"]
+specifiers = ["0.46.1"]
 
 [tools.zellij."platforms.linux-arm64"]
-checksum = "sha256:7ce8501136dab30767fea809191f39ca41d66d100082a96534539f49c7a53f0d"
+checksum = "sha256:f2ff1bc9dddda79d7c019dfb17f95b3c8a180b1fb2011ee339c6882711ae9bbd"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734910083"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786102743"
 
 [tools.zellij."platforms.linux-arm64-musl"]
-checksum = "sha256:c416b3d29ec9c71baf8754fe66663afe4f615395895e3f9b8b6e3bd0f7042427"
+checksum = "sha256:5371af1eae34a22da0fdc0a2d4c4bff648e3e75345adb341f14d93d678487c5c"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734791836"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786106198"
 
 [tools.zellij."platforms.linux-x64"]
-checksum = "sha256:0940e467f99ca57aec5a63edcad633450d49cd6f22e8a7d9c686771a0d9f86ae"
+checksum = "sha256:5bbfb977f383b78e9c3cc9342511f9a84d05f2283fb53f158737dcea2d59e2a6"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734911871"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786116478"
 
 [tools.zellij."platforms.linux-x64-baseline"]
-checksum = "sha256:0940e467f99ca57aec5a63edcad633450d49cd6f22e8a7d9c686771a0d9f86ae"
+checksum = "sha256:5bbfb977f383b78e9c3cc9342511f9a84d05f2283fb53f158737dcea2d59e2a6"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734911871"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786116478"
 
 [tools.zellij."platforms.linux-x64-musl"]
-checksum = "sha256:a8ee599eb357b6142443c91506a4ece3aa8811cb75dcf2b28d194bd66853c79d"
+checksum = "sha256:1633211357c236053b51d1ae6415c23f7ff71aaae8e087315e499ceca1b17fa4"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734781481"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786103951"
 
 [tools.zellij."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:a8ee599eb357b6142443c91506a4ece3aa8811cb75dcf2b28d194bd66853c79d"
+checksum = "sha256:1633211357c236053b51d1ae6415c23f7ff71aaae8e087315e499ceca1b17fa4"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734781481"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786103951"
 
 [tools.zellij."platforms.macos-arm64"]
-checksum = "sha256:716a1c7887be83cc813900012a156a4d8e0ee1468ac56c58a299c9d8898cdc90"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734814747"
+checksum = "sha256:97ace8e179b98576debd963870424cf208e1ef4fc9bd6180e3c73ff1d798087d"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786127642"
 
 [tools.zellij."platforms.macos-x64"]
-checksum = "sha256:e3b6197af04b286f74f7a9f5f519e5a8cf048be65f0371a32b0d60abac97384a"
+checksum = "sha256:39230d4f8306643c6051e76884bb5b1f038e0d41291862da62c9b1830c9a1504"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734809396"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786140022"
 
 [tools.zellij."platforms.macos-x64-baseline"]
-checksum = "sha256:e3b6197af04b286f74f7a9f5f519e5a8cf048be65f0371a32b0d60abac97384a"
+checksum = "sha256:39230d4f8306643c6051e76884bb5b1f038e0d41291862da62c9b1830c9a1504"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734809396"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786140022"
 
 [tools.zellij."platforms.windows-x64"]
-checksum = "sha256:be19eed784ed3dd22a3b179b8b79086c0e3ee67ddc836092a1ea9d4306dfd934"
+checksum = "sha256:a2fe1b52ba8cd08d75a3a7ee8b9ecf66d8a8bbaf65ed6096a506f65a69a2c77b"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734819371"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786157533"
 
 [tools.zellij."platforms.windows-x64-baseline"]
-checksum = "sha256:be19eed784ed3dd22a3b179b8b79086c0e3ee67ddc836092a1ea9d4306dfd934"
+checksum = "sha256:a2fe1b52ba8cd08d75a3a7ee8b9ecf66d8a8bbaf65ed6096a506f65a69a2c77b"
 checksum_source = "mise-versions"
-url = "https://github.com/zellij-org/zellij/releases/download/v0.46.0/zellij-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/734819371"
+url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786157533"
 
 [[tools.zoxide]]
 version = "0.10.0"
