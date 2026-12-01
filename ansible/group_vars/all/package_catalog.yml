@@ -175,7 +175,7 @@ package_catalog:
        - provider: brew
          packages: [docker, docker-buildx, docker-compose]
        - provider: cask
-         packages: [docker-desktop]
+         packages: [orbstack]
 
   dolphin:
     arch:
