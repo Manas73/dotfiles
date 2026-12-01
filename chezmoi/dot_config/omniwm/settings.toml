@@ -255,10 +255,10 @@ showControls = true
 showMenuItems = true
 
 [windowSwitcher]
-commandTab = "activeWorkspace"
-enabled = false
-optionTab = "allWorkspaces"
-order = "omniLayout"
+commandTab = "disabled"
+enabled = true
+optionTab = "activeWorkspace"
+order = "lastUsed"
 scope = "allWorkspaces"
 showFooter = true
 
@@ -1293,7 +1293,7 @@ orientation = "horizontal"
 
 [[workspaces]]
 id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0"
-layoutType = "dwindle"
+layoutType = "niri"
 name = "1"
 
 [workspaces.monitorAssignment]
