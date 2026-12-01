@@ -6,6 +6,10 @@ lockfile_version = 2
 version = "18.25.1"
 backend = "aqua:atuinsh/atuin"
 specifiers = ["18.25.1"]
+unsupported_platforms = [
+    "macos-x64",
+    "macos-x64-baseline",
+]
 
 [tools.atuin."platforms.linux-arm64"]
 checksum = "sha256:19713ba9447f6429412c349379a62b98f519bc311b38c31c95c06bdbfceb4ed8"
@@ -62,116 +66,119 @@ url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455517"
 provenance = "github-attestations"
 
 [[tools.aws-cli]]
-version = "2.42.3"
+version = "2.42.7"
 backend = "aqua:aws/aws-cli"
-specifiers = ["2.42.3"]
+specifiers = ["2.42.7"]
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
 
 [tools.aws-cli."platforms.linux-arm64"]
-checksum = "sha256:7c512283f5293c6fb0832ad648198993185889b22ea8b19bcd04c153dabc8643"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.42.3.zip"
+checksum = "sha256:6258377c4517a9c8faee3df3402f3b7573288576be32676cebf84faa6720dc73"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.42.7.zip"
 
 [tools.aws-cli."platforms.linux-arm64-musl"]
-checksum = "sha256:7c512283f5293c6fb0832ad648198993185889b22ea8b19bcd04c153dabc8643"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.42.3.zip"
+checksum = "sha256:6258377c4517a9c8faee3df3402f3b7573288576be32676cebf84faa6720dc73"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.42.7.zip"
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "sha256:09a4a71458061ce4e6e8c1ddbeb5d128c219ef7c9906b7b92c3b542944c025c8"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.3.zip"
+checksum = "sha256:cee18910517b04198a454cc23c52c17181974f90f22a04b02b7d01d7935227ec"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.7.zip"
 
 [tools.aws-cli."platforms.linux-x64-baseline"]
-checksum = "sha256:09a4a71458061ce4e6e8c1ddbeb5d128c219ef7c9906b7b92c3b542944c025c8"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.3.zip"
+checksum = "sha256:cee18910517b04198a454cc23c52c17181974f90f22a04b02b7d01d7935227ec"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.7.zip"
 
 [tools.aws-cli."platforms.linux-x64-musl"]
-checksum = "sha256:09a4a71458061ce4e6e8c1ddbeb5d128c219ef7c9906b7b92c3b542944c025c8"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.3.zip"
+checksum = "sha256:cee18910517b04198a454cc23c52c17181974f90f22a04b02b7d01d7935227ec"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.7.zip"
 
 [tools.aws-cli."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:09a4a71458061ce4e6e8c1ddbeb5d128c219ef7c9906b7b92c3b542944c025c8"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.3.zip"
+checksum = "sha256:cee18910517b04198a454cc23c52c17181974f90f22a04b02b7d01d7935227ec"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.7.zip"
 
 [tools.aws-cli."platforms.macos-arm64"]
-checksum = "blake3:6220c0d64f46ee78f05c30a63985b62d3ee7259f9e422a8b7c2dac9e2edda196"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.3.pkg"
+checksum = "blake3:67eac78d0b50ef9be51008a066caf52c8ec91797a3a00e60a2a32e6f29346bf0"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.7.pkg"
 
 [tools.aws-cli."platforms.macos-x64"]
-checksum = "sha256:d98091b3a3d170fa7f9e24c5594a9664aff6dbf048cdd588bfe043e27b3ad239"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.3.pkg"
+checksum = "sha256:eecb835fd54fccbfd1d89318b9674f41b2d4c1d9657562d749666732af1bbbe7"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.7.pkg"
 
 [tools.aws-cli."platforms.macos-x64-baseline"]
-checksum = "sha256:d98091b3a3d170fa7f9e24c5594a9664aff6dbf048cdd588bfe043e27b3ad239"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.3.pkg"
+checksum = "sha256:eecb835fd54fccbfd1d89318b9674f41b2d4c1d9657562d749666732af1bbbe7"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.42.7.pkg"
 
 [[tools.bat]]
-version = "0.26.1"
+version = "0.27.0"
 backend = "aqua:sharkdp/bat"
-specifiers = ["0.26.1"]
+specifiers = ["0.27.0"]
 
 [tools.bat."platforms.linux-arm64"]
-checksum = "sha256:422eb73e11c854fddd99f5ca8461c2f1d6e6dce0a2a8c3d5daade5ffcb6564aa"
+checksum = "sha256:42227d776ba1ee48f7f66d666264e36fbfcb826104bea565b740a6240727635e"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323548647"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803661087"
 
 [tools.bat."platforms.linux-arm64-musl"]
-checksum = "sha256:6369242c584065f195fb20cb36fbd7cb63ae690605bbe89868a7596b596c2c23"
+checksum = "sha256:4a071fc6bcf3cd6eca70981b172cf0f0e25ba8caa286daddaf4303576172f9bd"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323548153"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803660755"
 
 [tools.bat."platforms.linux-x64"]
-checksum = "sha256:726f04c8f576a7fd18b7634f1bbf2f915c43494c1c0f013baa3287edb0d5a2a3"
+checksum = "sha256:0ac86f417ef02d5dc07ac641c84ee979d3781a6482656fa957b3803737955223"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323549181"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803662118"
 
 [tools.bat."platforms.linux-x64-baseline"]
-checksum = "sha256:726f04c8f576a7fd18b7634f1bbf2f915c43494c1c0f013baa3287edb0d5a2a3"
+checksum = "sha256:0ac86f417ef02d5dc07ac641c84ee979d3781a6482656fa957b3803737955223"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323549181"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803662118"
 
 [tools.bat."platforms.linux-x64-musl"]
-checksum = "sha256:0dcd8ac79732c0d5b136f11f4ee00e581440e16a44eab5b3105b611bbf2cf191"
+checksum = "sha256:350b244087c555d316f82c3c2ee45e3273b4dac2530890be892452eb8aa3d22c"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323549429"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803660760"
 
 [tools.bat."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:0dcd8ac79732c0d5b136f11f4ee00e581440e16a44eab5b3105b611bbf2cf191"
+checksum = "sha256:350b244087c555d316f82c3c2ee45e3273b4dac2530890be892452eb8aa3d22c"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323549429"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803660760"
 
 [tools.bat."platforms.macos-arm64"]
-checksum = "sha256:e30beff26779c9bf60bb541e1d79046250cb74378f2757f8eb250afddb19e114"
-checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323548442"
+checksum = "sha256:3bd50d70e1a2c52c57b4ffaaee3113595ec970604bf1b4e2e0992e3e1752c23b"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803663887"
 
 [tools.bat."platforms.macos-x64"]
-checksum = "sha256:830d63b0bba1fa040542ec569e3cf77f60d3356b9de75116a344b061e0894245"
+checksum = "sha256:29029a4aaecef1ec873aa319047bf70803026bd3eaff664011fff650f73355f9"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323549786"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803676239"
 
 [tools.bat."platforms.macos-x64-baseline"]
-checksum = "sha256:830d63b0bba1fa040542ec569e3cf77f60d3356b9de75116a344b061e0894245"
+checksum = "sha256:29029a4aaecef1ec873aa319047bf70803026bd3eaff664011fff650f73355f9"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323549786"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803676239"
 
 [tools.bat."platforms.windows-x64"]
-checksum = "sha256:0f729b4b6f5f28d395c641eacc2e9ff68d0096b85aa0eec344aa62425144b69b"
+checksum = "sha256:3c0b0a9765bd4679de82a1f2772c522025eea5a1de5f7b97c6fa119c25721b1b"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323549116"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803668054"
 
 [tools.bat."platforms.windows-x64-baseline"]
-checksum = "sha256:0f729b4b6f5f28d395c641eacc2e9ff68d0096b85aa0eec344aa62425144b69b"
+checksum = "sha256:3c0b0a9765bd4679de82a1f2772c522025eea5a1de5f7b97c6fa119c25721b1b"
 checksum_source = "mise-versions"
-url = "https://github.com/sharkdp/bat/releases/download/v0.26.1/bat-v0.26.1-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/323549116"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803668054"
 
 [[tools.bun]]
 version = "1.4.5"
@@ -462,74 +469,74 @@ checksum = "sha256:bbef561f5cfc8e778649b65e69c9c6e4c836c0fbe83ee3d0a5128091d797e
 url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza.exe_x86_64-pc-windows-gnu.tar.gz"
 
 [[tools.fastfetch]]
-version = "2.71.0"
+version = "2.72.0"
 backend = "aqua:fastfetch-cli/fastfetch"
-specifiers = ["2.71.0"]
+specifiers = ["2.72.0"]
 
 [tools.fastfetch."platforms.linux-arm64"]
-checksum = "sha256:458248f2b3abab9c5e0a5b9df12cdcd1a966b355ddd5f3244a5eb47d17d33412"
+checksum = "sha256:18302635aea6e4cd91a6d82cda4da8f740c54daea37699a275dce5ccff952dd4"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-linux-aarch64.tar.gz"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715731574"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803440931"
 
 [tools.fastfetch."platforms.linux-arm64-musl"]
-checksum = "sha256:458248f2b3abab9c5e0a5b9df12cdcd1a966b355ddd5f3244a5eb47d17d33412"
+checksum = "sha256:18302635aea6e4cd91a6d82cda4da8f740c54daea37699a275dce5ccff952dd4"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-linux-aarch64.tar.gz"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715731574"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803440931"
 
 [tools.fastfetch."platforms.linux-x64"]
-checksum = "sha256:abf5c99a3702cce8d3c7fa2cccd3ac205076ae0f2e45bced24a42a68821702d6"
+checksum = "sha256:bb18afe171c65e12fed88ee0f5e5b26031412d6b9c21d6d65d6ebee15ef8e083"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715731359"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803440776"
 
 [tools.fastfetch."platforms.linux-x64-baseline"]
-checksum = "sha256:abf5c99a3702cce8d3c7fa2cccd3ac205076ae0f2e45bced24a42a68821702d6"
+checksum = "sha256:bb18afe171c65e12fed88ee0f5e5b26031412d6b9c21d6d65d6ebee15ef8e083"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715731359"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803440776"
 
 [tools.fastfetch."platforms.linux-x64-musl"]
-checksum = "sha256:abf5c99a3702cce8d3c7fa2cccd3ac205076ae0f2e45bced24a42a68821702d6"
+checksum = "sha256:860acb85093577c3b159fe1c4e7911593b9c5b60e324613d14bf5c8b5537a4c2"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715731359"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-musl-amd64.tar.gz"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803440004"
 
 [tools.fastfetch."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:abf5c99a3702cce8d3c7fa2cccd3ac205076ae0f2e45bced24a42a68821702d6"
+checksum = "sha256:860acb85093577c3b159fe1c4e7911593b9c5b60e324613d14bf5c8b5537a4c2"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715731359"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-musl-amd64.tar.gz"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803440004"
 
 [tools.fastfetch."platforms.macos-arm64"]
-checksum = "sha256:6e503980ac268b072259f00e5c439eb90a420535f3593704c096b5b3bea64199"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-macos-universal.tar.gz"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715730326"
+checksum = "sha256:6da1b4fc3bc6276f962cd2d10ff237e1ddc2d356a5da8908db8208e330faa415"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-macos-universal.tar.gz"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803440073"
 
 [tools.fastfetch."platforms.macos-x64"]
-checksum = "sha256:6e503980ac268b072259f00e5c439eb90a420535f3593704c096b5b3bea64199"
+checksum = "sha256:6da1b4fc3bc6276f962cd2d10ff237e1ddc2d356a5da8908db8208e330faa415"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-macos-universal.tar.gz"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715730326"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-macos-universal.tar.gz"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803440073"
 
 [tools.fastfetch."platforms.macos-x64-baseline"]
-checksum = "sha256:6e503980ac268b072259f00e5c439eb90a420535f3593704c096b5b3bea64199"
+checksum = "sha256:6da1b4fc3bc6276f962cd2d10ff237e1ddc2d356a5da8908db8208e330faa415"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-macos-universal.tar.gz"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715730326"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-macos-universal.tar.gz"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803440073"
 
 [tools.fastfetch."platforms.windows-x64"]
-checksum = "sha256:58eeee82c52120e981891826be1c5810788bc0083b13d870684bbc85b03628e9"
+checksum = "sha256:97f71d460f514acb8405aa861e7a957b8378d79f91ce17adfb1193e32a6b4038"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-windows-amd64.zip"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715729834"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-windows-amd64.zip"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803439638"
 
 [tools.fastfetch."platforms.windows-x64-baseline"]
-checksum = "sha256:58eeee82c52120e981891826be1c5810788bc0083b13d870684bbc85b03628e9"
+checksum = "sha256:97f71d460f514acb8405aa861e7a957b8378d79f91ce17adfb1193e32a6b4038"
 checksum_source = "mise-versions"
-url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.71.0/fastfetch-windows-amd64.zip"
-url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/715729834"
+url = "https://github.com/fastfetch-cli/fastfetch/releases/download/2.72.0/fastfetch-windows-amd64.zip"
+url_api = "https://api.github.com/repos/fastfetch-cli/fastfetch/releases/assets/803439638"
 
 [[tools.fd]]
 version = "10.5.2"
@@ -1129,53 +1136,53 @@ checksum = "sha256:f26081f438319757f8a1b46d7d0b2c5ec7583d4038e485e0aa725cfde7885
 url = "https://dl.google.com/go/go1.27.3.windows-amd64.zip"
 
 [[tools.grok]]
-version = "1.0.92"
+version = "1.0.97"
 backend = "http:grok"
-specifiers = ["1.0.92"]
+specifiers = ["1.0.97"]
 
 [tools.grok."platforms.linux-arm64"]
-checksum = "sha256:8c74f1dc6cdc1befff6b9faada06bec4cf6759d04f2a60cdc28ece5ff696b44f"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-aarch64"
+checksum = "sha256:0185afc76a8e026bbb886ba031458e22053a836e22920b01ba81a87005e126dd"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-aarch64"
 
 [tools.grok."platforms.linux-arm64-musl"]
-checksum = "sha256:8c74f1dc6cdc1befff6b9faada06bec4cf6759d04f2a60cdc28ece5ff696b44f"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-aarch64"
+checksum = "sha256:0185afc76a8e026bbb886ba031458e22053a836e22920b01ba81a87005e126dd"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-aarch64"
 
 [tools.grok."platforms.linux-x64"]
-checksum = "sha256:add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-x86_64"
+checksum = "sha256:35a69ef3d4d480e5c4cae199fe07c39eaa9610cf7a6b5227d77a22f4a2b50270"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-x86_64"
 
 [tools.grok."platforms.linux-x64-baseline"]
-checksum = "sha256:add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-x86_64"
+checksum = "sha256:35a69ef3d4d480e5c4cae199fe07c39eaa9610cf7a6b5227d77a22f4a2b50270"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-x86_64"
 
 [tools.grok."platforms.linux-x64-musl"]
-checksum = "sha256:add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-x86_64"
+checksum = "sha256:35a69ef3d4d480e5c4cae199fe07c39eaa9610cf7a6b5227d77a22f4a2b50270"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-x86_64"
 
 [tools.grok."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-linux-x86_64"
+checksum = "sha256:35a69ef3d4d480e5c4cae199fe07c39eaa9610cf7a6b5227d77a22f4a2b50270"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-x86_64"
 
 [tools.grok."platforms.macos-arm64"]
-checksum = "blake3:54cafe931725fca1d66ea440a3777d475b3987b4268a270787afd805625c8249"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-macos-aarch64"
+checksum = "blake3:3379367066c5eb07b0ba5fcbe27368367c850a096d090d96dd6f42709d4e3673"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-macos-aarch64"
 
 [tools.grok."platforms.macos-x64"]
-checksum = "sha256:66b7a3ef1d647280ac649b68d89b5a3d4800b1ae9df76707c011e2d400858ea9"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-macos-x86_64"
+checksum = "sha256:da7de5e7f1f1c6bace0b1f1f75b95f889ebd8c4069a1dff1ca7b86d755c6a22b"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-macos-x86_64"
 
 [tools.grok."platforms.macos-x64-baseline"]
-checksum = "sha256:66b7a3ef1d647280ac649b68d89b5a3d4800b1ae9df76707c011e2d400858ea9"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-macos-x86_64"
+checksum = "sha256:da7de5e7f1f1c6bace0b1f1f75b95f889ebd8c4069a1dff1ca7b86d755c6a22b"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-macos-x86_64"
 
 [tools.grok."platforms.windows-x64"]
-checksum = "sha256:060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-windows-x86_64.exe"
+checksum = "sha256:faa3fc0a18571c490684297a68e5caad0554bb3ce3d2a127ff01106db542cd32"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-windows-x86_64.exe"
 
 [tools.grok."platforms.windows-x64-baseline"]
-checksum = "sha256:060e51f93743b540e59c5cf9c81c0ce7b48b61c263f09235d981a6ababb1c9d7"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.92-windows-x86_64.exe"
+checksum = "sha256:faa3fc0a18571c490684297a68e5caad0554bb3ce3d2a127ff01106db542cd32"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-windows-x86_64.exe"
 
 [[tools.jq]]
 version = "1.8.2"
@@ -1558,58 +1565,62 @@ checksum = "sha256:dcc60d59a0746999f99064a01c020445d54d84228c691cdbf25b49ac3b591
 url = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-win-x64.zip"
 
 [[tools.opencode]]
-version = "2.4.1"
+version = "2.4.3"
 backend = "aqua:anomalyco/opencode"
-specifiers = ["2.4.1"]
+specifiers = ["2.4.3"]
 
 [tools.opencode."platforms.linux-arm64"]
-checksum = "sha256:cb28cf94541aeb62a4b2ea5997a99b5dd6bae595a772f36fbe279299f2032a4f"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-arm64.tar.gz"
+checksum = "sha256:6c7390a391917b0c241a1530b2efb40ac7255d9a2c49dd363f5c7dc8178adaeb"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-arm64.tar.gz"
 
 [tools.opencode."platforms.linux-arm64-musl"]
-checksum = "sha256:cb28cf94541aeb62a4b2ea5997a99b5dd6bae595a772f36fbe279299f2032a4f"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-arm64.tar.gz"
+checksum = "sha256:6c7390a391917b0c241a1530b2efb40ac7255d9a2c49dd363f5c7dc8178adaeb"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-arm64.tar.gz"
 
 [tools.opencode."platforms.linux-x64"]
-checksum = "sha256:9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-x64.tar.gz"
+checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.linux-x64-baseline"]
-checksum = "sha256:9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-x64.tar.gz"
+checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.linux-x64-musl"]
-checksum = "sha256:9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-x64.tar.gz"
+checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:9ddd18e3faf64eaeccf6a0fcbc96a5c7a14520ae5fd5b61e5be51d894f478b47"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-linux-x64.tar.gz"
+checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.macos-arm64"]
-checksum = "blake3:e8ca9b3353262991d318c312a41e698bb6a2d0e63a2b7dca275dbf0c4e2a8098"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-darwin-arm64.zip"
+checksum = "blake3:4841bb8a7209a3fd4492a241436c8b710376728317912c04e125c36ba6d6a699"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-darwin-arm64.zip"
 
 [tools.opencode."platforms.macos-x64"]
-checksum = "sha256:a7a4c758a32488138531ab2d82be86e2a1438c35c017664f83daa1d5b63bb82c"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-darwin-x64.zip"
+checksum = "sha256:59b31589021b96f6817e04c6e4d0ca5ee929233a39e11aec35f1fb89b8277aac"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-darwin-x64.zip"
 
 [tools.opencode."platforms.macos-x64-baseline"]
-checksum = "sha256:a7a4c758a32488138531ab2d82be86e2a1438c35c017664f83daa1d5b63bb82c"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-darwin-x64.zip"
+checksum = "sha256:59b31589021b96f6817e04c6e4d0ca5ee929233a39e11aec35f1fb89b8277aac"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-darwin-x64.zip"
 
 [tools.opencode."platforms.windows-x64"]
-checksum = "sha256:831e00806531fabb184533ef85fead96eb92287cab2d0f21db7daaa494e75083"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-windows-x64.zip"
+checksum = "sha256:4b78df40b66b70bb1f7c02690294d4a0467c38f4563b2f35309b402bc77ad92d"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-windows-x64.zip"
 
 [tools.opencode."platforms.windows-x64-baseline"]
-checksum = "sha256:831e00806531fabb184533ef85fead96eb92287cab2d0f21db7daaa494e75083"
-url = "https://opencode.ai/files/bin/2.4.1/opencode-windows-x64.zip"
+checksum = "sha256:4b78df40b66b70bb1f7c02690294d4a0467c38f4563b2f35309b402bc77ad92d"
+url = "https://opencode.ai/files/bin/2.4.3/opencode-windows-x64.zip"
 
 [[tools.pre-commit]]
 version = "4.7.0"
 backend = "aqua:pre-commit/pre-commit"
 specifiers = ["4.7.0"]
+unsupported_platforms = [
+    "windows-x64",
+    "windows-x64-baseline",
+]
 
 [tools.pre-commit."platforms.linux-arm64"]
 checksum = "sha256:393488513aed286d7a5a978a1fe79b2f5a8802927242a2d241ff10c1a8e8c885"
