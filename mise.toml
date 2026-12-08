@@ -38,7 +38,7 @@ description = "Guard the chezmoi/repo boundary"
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
-if chezmoi managed | grep -E '^(ansible|docs|bootstrap)/'; then
+if chezmoi managed | grep -E '^(ansible|docs|bootstrap|scripts)/'; then
   echo "FAIL: repo-only paths are chezmoi-managed (.chezmoiroot/.chezmoiignore broken)"
   exit 1
 fi
@@ -139,6 +139,10 @@ else
   git commit -m "[Mise] Update mise and its packages" -- "$src_cfg" "$src_lock"
 fi
 '''
+
+[tasks.alfred-menus]
+description = "Regenerate the Alfred menus workflows + icons into the chezmoi source (macOS)"
+run = "python3 {{config_root}}/scripts/alfred-menus/generate.py"
 
 [tasks.aur-conflicts]
 description = "Report AUR catalog packages that conflict with installed packages"

@@ -1,0 +1,88 @@
+# Alfred menus
+
+macOS counterparts of the Hyprland quickshell picker menus
+([`chezmoi/dot_config/quickshell/picker/menus`](../../chezmoi/dot_config/quickshell/picker/menus)),
+built as Alfred workflows. This directory holds the generator; the generated
+workflows live in the chezmoi source under
+`chezmoi/Library/Application Support/Alfred/Alfred.alfredpreferences/workflows/`.
+
+## Menus
+
+| Workflow | Keyword | Bundle ID | Settings script | Backend |
+|---|---|---|---|---|
+| Menus: Audio | `audio` | `dotfiles.menus.audio` | `audio_menu.sh` | `SwitchAudioSource`, AppleScript volume |
+| Menus: Microphone | `mic` | `dotfiles.menus.microphone` | `microphone_menu.sh` | `SwitchAudioSource`, AppleScript input volume |
+| Menus: Bluetooth | `bt` | `dotfiles.menus.bluetooth` | `bluetooth_menu.sh` | `system_profiler` (list), `blueutil` (actions) |
+| Menus: Wi-Fi | `wifi` | `dotfiles.menus.wifi` | `wifi_menu.sh` | `networksetup`, `ipconfig` |
+| Menus: VPN | `vpn` | `dotfiles.menus.vpn` | `vpn_menu.sh` | Shimo (AppleScript) |
+
+Each menu opens through its external trigger `show`. The darwin
+`~/.config/.settings/*_menu.sh` scripts (from
+`chezmoi/.chezmoitemplates/settings/base/darwin/`) run it like this:
+
+```sh
+osascript -e 'tell application id "com.runningwithcrayons.Alfred" to run trigger "show" in workflow "dotfiles.menus.audio"'
+```
+
+Leader Key (`Cmd+Opt+Space`, i.e. Hyper + Option + Space) binds A/M/B/W/V
+to those scripts, matching Hyprland's `menus` submap. The clipboard entry (C)
+goes to ClipBook instead.
+
+## Layout
+
+```
+scripts/alfred-menus/
+├── generate.py           # workflow definitions: scripts, icons, info.plist
+└── render_symbols.swift  # SF Symbol -> 128px PNG renderer
+
+chezmoi/Library/Application Support/Alfred/Alfred.alfredpreferences/workflows/
+└── user.workflow.<uuid>/          # one per menu, generated
+    ├── info.plist                 # external trigger -> script filter -> run script
+    ├── filter.js                  # Script Filter (JXA): builds the item list
+    ├── executable_action.sh       # Run Script: performs the chosen item ("kind:value" arg)
+    ├── icon.png                   # workflow icon
+    └── icons/*.png                # per-item icons
+```
+
+## Regenerating
+
+Edit `generate.py`. Don't edit the generated files, because the next run
+overwrites them. Then:
+
+```sh
+mise run alfred-menus
+chezmoi apply "$HOME/Library/Application Support/Alfred/Alfred.alfredpreferences/workflows"
+```
+
+Alfred picks up the changes without a restart. The `icons/` directories are
+rebuilt from scratch on each run, so icons that are no longer referenced are
+removed.
+
+### Icons
+
+Icons are SF Symbols rendered white (`#FFFFFF`) to suit the dark Alfred
+theme. The current or connected item uses a `-current` variant tinted with
+the theme's selection colour (`#1B9BBC`). Both colours are in `generate.py`
+(`WHITE`, `ACCENT`). Audio and Bluetooth items pick an icon by device kind:
+headphones, display, laptop, virtual, mouse, keyboard, and so on. Use
+outline symbols rather than multi-part `.fill` ones. With a single palette
+colour, a fill symbol's inner detail disappears (`plus.circle.fill` renders as
+a plain disc).
+
+## Requirements and caveats
+
+- `blueutil` and `switchaudio-osx` (Homebrew) are in the Ansible package
+  catalog under the `omniwm` profile.
+- **Bluetooth:** macOS aborts `blueutil` (exit 134) when Alfred has no
+  Bluetooth access, and Alfred never prompts for it because its app bundle
+  doesn't declare Bluetooth usage. Add Alfred in *System Settings → Privacy &
+  Security → Bluetooth*. The action opens that page when it hits this error.
+  Listing uses `system_profiler`, which needs no permission.
+- **Wi-Fi:** macOS redacts the connected SSID unless
+  `sudo ipconfig setverbose 1` has been run once. Without it, the "connected"
+  row is left out. Disconnect and rescan have no unprivileged CLI, so those
+  quickshell items are missing.
+- **VPN:** the first action asks for Automation access so Alfred can control
+  Shimo.
+- Alfred rewrites `info.plist` if a workflow is edited in its GUI. Regenerate
+  instead, to keep the chezmoi source authoritative.
