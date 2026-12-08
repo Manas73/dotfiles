@@ -1235,7 +1235,7 @@ binding = "Hyper+Shift+Space"
 id = "toggleFocusedWindowFloating"
 
 [[hotkeys]]
-binding = "Unassigned"
+binding = "Hyper+Q"
 id = "closeFocusedWindow"
 
 [[hotkeys]]

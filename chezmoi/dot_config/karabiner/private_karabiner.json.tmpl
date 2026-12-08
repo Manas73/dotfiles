@@ -7,7 +7,7 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "Left Command as Hyper, with Cmd+Q and Cmd+Opt+Space passthrough",
+                        "description": "Left Command as Hyper, with Cmd+Q (Hyper+Shift+Q) and Cmd+Opt+Space passthrough",
                         "manipulators": [
                             {
                                 "description": "Track whether left_option is physically held.",
@@ -35,10 +35,10 @@
                                 "type": "basic"
                             },
                             {
-                                "description": "Hyper+Q -> Cmd+Q (quit app).",
+                                "description": "Hyper+Shift+Q -> Cmd+Q (quit app). Hyper+Q itself is OmniWM's close-focused-window.",
                                 "from": {
                                     "key_code": "q",
-                                    "modifiers": { "mandatory": {{ $mainMod | toJson }} }
+                                    "modifiers": { "mandatory": {{ append $mainMod "shift" | toJson }} }
                                 },
                                 "to": [
                                     {
