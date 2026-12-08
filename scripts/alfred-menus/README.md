@@ -103,6 +103,22 @@ a plain disc).
   quickshell items are missing.
 - **VPN:** the first action asks for Automation access so Alfred can control
   Shimo.
+- **VPN groups:** Shimo's AppleScript lists groups as ordinary accounts and
+  doesn't expose which accounts belong to a group. The filter reads that from
+  Shimo's Core Data store (`Shimo4Profiles.sqlite`, opened read-only via
+  `sqlite3 -json`). The menu navigates the hierarchy the way Alfred's file
+  browser does, using `autocomplete`:
+  - **Top level:** groups, collapsed, plus ungrouped VPNs. Enter on a group
+    connects every member that isn't connected yet, or disconnects them all
+    if they're already all connected. **Tab** opens the group (`vpn NAFIS › `).
+  - **Inside a group:** "‹ Back", the group row, then its VPNs. Typing after
+    `›` filters the members. Enter on a VPN toggles it.
+  - **Any other text:** searches groups and the VPNs inside them.
+
+  This is the only menu with the `"query"` option in `EXTRAS`: Alfred passes
+  the query to the filter and its own matching is off. If Shimo's store can't
+  be read (for example after a schema change), the menu falls back to a flat
+  list.
 - **Power:** the first action asks for Automation access so Alfred can
   control System Events, and Logout also needs it for loginwindow.
 - Alfred rewrites `info.plist` if a workflow is edited in its GUI. Regenerate

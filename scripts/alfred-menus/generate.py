@@ -165,32 +165,132 @@ esac
 """
 
 VPN_JS = JS_PRELUDE + """
-function run() {
+// Shimo exposes accounts (incl. groups) over AppleScript but not group
+// membership, so read that from Shimo's Core Data store (read-only). If the
+// store can't be read, fall back to a flat list.
+const DB = `${app.pathTo("home folder")}/Library/Application Support/Shimo/Shimo4Profiles.sqlite`;
+const MEMBERS_SQL = "select a.ZACCOUNTNAME as name, g.ZACCOUNTNAME as grp, " +
+    "a.Z_ENT = (select Z_ENT from Z_PRIMARYKEY where Z_NAME = 'GroupAccount') as isgroup " +
+    "from ZBASEACCOUNT a left join ZBASEACCOUNT g on g.Z_PK = a.ZPARENT order by a.ZSORTINDEX";
+
+function layout() {
+    try {
+        return JSON.parse(sh(`/usr/bin/sqlite3 -json 'file:${DB}?mode=ro' "${MEMBERS_SQL}"`) || "[]");
+    } catch (e) {
+        return [];
+    }
+}
+
+// Hierarchy via Alfred's autocomplete (Tab), like its file navigation:
+//   ""              top level: groups (collapsed) and ungrouped accounts
+//   "<group> › q"   inside a group, members filtered by q
+//   "q"             search across groups and their members
+// Alfred's own filtering is off for this workflow; matching happens here.
+const SEP = " › ";
+const matches = (q, ...texts) => !q || texts.some((t) => t.toLowerCase().includes(q.toLowerCase()));
+
+function run(argv) {
+    const query = (argv[0] || "").trimStart();
     const shimo = Application("Shimo");
-    const accounts = shimo.accounts().map((a) => ({ name: a.name(), connected: a.connected() }));
-    const active = accounts.filter((a) => a.connected).map((a) => a.name);
+    const connected = {};
+    for (const a of shimo.accounts()) connected[a.name()] = a.connected();
+    const rows = layout();
+    const groups = rows.filter((r) => r.isgroup).map((r) => r.name);
+    const grouped = new Set(rows.filter((r) => r.grp).map((r) => r.name));
+    const membersOf = (g) => rows.filter((r) => r.grp === g).map((r) => r.name);
+    const ungrouped = Object.keys(connected).filter((n) => !groups.includes(n) && !grouped.has(n));
+
+    const vpn = (name, group, autocomplete) => {
+        const where = group ? `${group} · ` : "";
+        const it = connected[name]
+            ? item(group ? `↳ ${name}` : name, `${where}Connected · ↵ disconnect`, `down-one:${name}`, "shield-current")
+            : item(group ? `↳ ${name}` : name, `${where}↵ connect`, `up:${name}`, "shield");
+        it.autocomplete = autocomplete;
+        return it;
+    };
+    const groupRow = (g, browse) => {
+        const members = membersOf(g);
+        const up = members.filter((m) => connected[m]).length;
+        const all = members.length > 0 && up === members.length;
+        const hint = browse ? " · ⇥ show VPNs" : "";
+        const it = all
+            ? item(g, `${members.length} VPNs · ${up}/${members.length} connected · ↵ disconnect all${hint}`,
+                `group-down:${[g, ...members].join("\\n")}`, "group-current")
+            : item(g, `${members.length} VPNs · ${up}/${members.length} connected · ↵ connect all${hint}`,
+                `group-up:${members.join("\\n")}`, "group");
+        it.autocomplete = g + SEP;
+        return it;
+    };
+
+    // Inside a group.
+    const inside = groups.find((g) => query.startsWith(g + SEP.trimEnd()));
+    if (inside) {
+        const q = query.slice(inside.length + SEP.trimEnd().length).trim();
+        // Alfred ignores an empty autocomplete, so Back re-opens the workflow via its trigger.
+        const items = [item("‹ Back", "All VPNs", "back", "back"), groupRow(inside, false)];
+        for (const m of membersOf(inside)) if (matches(q, m)) items.push(vpn(m, "", inside + SEP));
+        return JSON.stringify({ items });
+    }
+
+    // Search across levels.
+    if (query.trim()) {
+        const q = query.trim();
+        const items = [];
+        for (const g of groups) {
+            if (matches(q, g)) items.push(groupRow(g, true));
+            for (const m of membersOf(g)) if (matches(q, m)) items.push(vpn(m, g, g + SEP));
+        }
+        for (const n of ungrouped) if (matches(q, n)) items.push(vpn(n, "", n));
+        if (!items.length) items.push(item(`No VPN matching "${q}"`, "", "", "none", false));
+        return JSON.stringify({ items });
+    }
+
+    // Top level.
+    const active = Object.keys(connected).filter((n) => connected[n] && !groups.includes(n));
     const items = [active.length
         ? item(`Disconnect VPN (${active.join(", ")})`, "Disconnect all Shimo accounts", "down", "disconnect")
         : item("No VPN Connected", "Shimo", "", "none", false)];
-    for (const a of accounts) {
-        items.push(a.connected
-            ? item(a.name, "Connected", `up:${a.name}`, "shield-current")
-            : item(a.name, "↵ connect", `up:${a.name}`, "shield"));
-    }
+    for (const g of groups) items.push(groupRow(g, true));
+    for (const n of ungrouped) items.push(vpn(n, "", n));
     return JSON.stringify({ items });
 }
 """
 
 VPN_SH = """#!/usr/bin/env bash
-# Alfred action for the VPN (Shimo) picker. Arg: "up:<account name>" | "down".
+# Alfred action for the VPN (Shimo) picker. Arg:
+#   "up:<name>" | "down-one:<name>"          connect / disconnect one account
+#   "group-up:<names>" | "group-down:<names>" newline-separated accounts of a group
+#   "down"                                    disconnect every connected account
+#   "back"                                    re-open this menu at the top level
 set -euo pipefail
+
+shimo() {  # shimo <connect|disconnect> <account name>...; skips accounts already in that state
+  osascript - "$@" <<'APPLESCRIPT'
+on run argv
+  set verb to item 1 of argv
+  tell application "Shimo"
+    repeat with i from 2 to count of argv
+      set acc to account (item i of argv)
+      if verb is "connect" and not (connected of acc) then connect account acc
+      if verb is "disconnect" and (connected of acc) then disconnect account acc
+    end repeat
+  end tell
+end run
+APPLESCRIPT
+}
+
+names=()
+while IFS= read -r n; do [ -n "$n" ] && names+=("$n"); done <<< "${1#*:}"
+
 case "${1%%:*}" in
-  up)
-    osascript -e 'on run argv' -e 'tell application "Shimo" to connect account (item 1 of argv)' -e 'end run' "${1#*:}" ;;
+  back) osascript -e 'tell application id "com.runningwithcrayons.Alfred" to run trigger "show" in workflow "dotfiles.menus.vpn"' ;;
+  up | group-up) shimo connect "${names[@]}" ;;
+  down-one | group-down) shimo disconnect "${names[@]}" ;;
   down)
     osascript -e 'tell application "Shimo"' \\
               -e 'repeat with a in (get every account)' \\
-              -e 'if connected of a then disconnect account a' \\
+              -e 'set acc to contents of a' \\
+              -e 'if connected of acc then disconnect account acc' \\
               -e 'end repeat' -e 'end tell' ;;
 esac
 """
@@ -286,6 +386,8 @@ WORKFLOWS = [
     ("Menus: VPN", "vpn", "6F2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B05", "vpn", "VPN (Shimo)", VPN_JS, VPN_SH,
      "lock.shield",
      {"shield": ("lock.shield", WHITE), "shield-current": ("lock.shield", ACCENT),
+      "group": ("square.stack.3d.up", WHITE), "group-current": ("square.stack.3d.up", ACCENT),
+      "back": ("chevron.left", WHITE),
       "disconnect": ("lock.open.fill", WHITE), "none": ("network.slash", WHITE)}),
     ("Menus: Power", "power", "6F2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B06", "power", "Power", POWER_JS, POWER_SH,
      "power",
@@ -296,9 +398,11 @@ WORKFLOWS = [
 
 # Per-workflow extras: the ~/.config/.settings script that opens it (default
 # <slug>_menu.sh) and an optional confirm stage (external trigger "confirm"
-# -> script filter running confirm.js with the trigger argument as query).
+# -> script filter running confirm.js with the trigger argument as query), and
+# "query": the filter gets Alfred's query as argv and does its own matching.
 EXTRAS = {
     "power": {"settings": "powermenu.sh", "confirm": POWER_CONFIRM_JS},
+    "vpn": {"query": True},
 }
 
 
@@ -319,7 +423,8 @@ def info_plist(name, slug, uuid, keyword, title, extras):
             "type": 0, "withspace": True}}
     objects = [
         trigger(t, "show"),
-        script_filter(f, keyword, "osascript -l JavaScript ./filter.js", True, title),
+        script_filter(f, keyword, "osascript -l JavaScript ./filter.js" + (' "$1"' if extras.get("query") else ""),
+                      not extras.get("query"), title),
         {"type": "alfred.workflow.action.script", "uid": a, "version": 2,
          "config": {"concurrently": False, "escaping": 102, "script": 'bash ./action.sh "$1"',
                     "scriptargtype": 1, "scriptfile": "", "type": 0}},
