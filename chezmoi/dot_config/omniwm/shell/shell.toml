@@ -1,0 +1,57 @@
+
+[profiles]
+
+[profiles.default]
+center = ["workspaces", "submap", "system-stats"]
+leading = []
+scheme = "tonalSpot"
+theme = "wallpaper"
+trailing = []
+
+[profiles.default.hiddenBar]
+enabled = false
+
+[profiles.default.widgets]
+
+[profiles.default.widgets.battery-details]
+percent = "inside"
+
+[profiles.default.widgets.clock]
+icon = true
+
+[profiles.default.widgets.omniwm]
+iconColor = "#ffffffff"
+
+[profiles.default.widgets.volume]
+step = 2.0
+
+[profiles.default.widgets.workspaces]
+compact = false
+indicator = "pills"
+occupiedBackground = false
+
+[profiles.default.workspaceBar]
+autoHide = false
+deduplicateAppIcons = false
+fullWidth = false
+fullWidthNotchMode = "splitAroundNotch"
+hideInNativeFullscreen = true
+notchActiveZoneWidth = 190.0
+notchMode = "moveBelowMenuBar"
+notificationBadges = "off"
+position = "overlappingMenuBar"
+reserveLayoutSpace = true
+showFloatingWindows = true
+showItemBackgrounds = true
+showLabels = true
+solidBlackBackground = false
+systemStatsButton = true
+transparentBackground = true
+windowLevel = "status"
+xOffset = 0.0
+yOffset = 0.0
+
+[weather]
+city = "abu dhabi"
+refresh = 15.0
+units = "celsius"
