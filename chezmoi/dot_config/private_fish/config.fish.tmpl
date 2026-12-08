@@ -57,8 +57,8 @@ if status is-interactive
 
     # Read the content of terminal.sh into a variable
     {{- if eq .chezmoi.os "darwin" }}
-        # terminal.sh is e.g. "open -a Ghostty": drop "open" and its flags, keep the app name
-        set terminal_name (string trim < ~/.config/.settings/terminal.sh | string replace -r '^open\s+(-\S+\s+)*' '' | string replace -r '\.app$' '')
+        # terminal.sh contains e.g. "open -a Ghostty" (possibly after other commands): take the app name
+        set terminal_name (string match -rg '^[^#]*?\bopen\s+(?:-\S+\s+)*([^\s|;&()]+)' < ~/.config/.settings/terminal.sh | head -n1 | string replace -r '\.app$' '')
     {{- else }}
         set terminal_name (string trim < ~/.config/.settings/terminal.sh)
     {{- end }}
