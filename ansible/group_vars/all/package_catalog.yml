@@ -100,6 +100,11 @@ package_catalog:
       provider: mise
       packages: ["github:gastownhall/beads@latest"]
 
+  blueutil:
+    darwin:
+      provider: brew
+      packages: [blueutil]
+
   bruno:
     arch:
       provider: aur
@@ -774,6 +779,11 @@ package_catalog:
     all:
       provider: mise
       packages: ["superfile@latest"]
+
+  switchaudio-osx:
+    darwin:
+      provider: brew
+      packages: [switchaudio-osx]
 
   swtpm:
     arch:

@@ -143,9 +143,11 @@ profiles_catalog:
   omniwm:
     apps:
       - alfred
+      - blueutil
       - karabiner-elements
       - leader-key
       - omniwm
+      - switchaudio-osx
 
   virtualization:
     apps:
