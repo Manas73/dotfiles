@@ -1,4 +1,2 @@
-#!/usr/bin/env bash
-# Power menu relies on rofi + systemctl/loginctl.
-# Linux-only on this dotfiles setup; provided as a no-op on macOS for parity.
-exit 0
+# Open the "Menus: Power" Alfred workflow (see scripts/alfred-menus).
+osascript -e 'tell application id "com.runningwithcrayons.Alfred" to run trigger "show" in workflow "dotfiles.menus.power"'

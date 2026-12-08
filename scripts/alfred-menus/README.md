@@ -15,6 +15,7 @@ workflows live in the chezmoi source under
 | Menus: Bluetooth | `bt` | `dotfiles.menus.bluetooth` | `bluetooth_menu.sh` | `system_profiler` (list), `blueutil` (actions) |
 | Menus: Wi-Fi | `wifi` | `dotfiles.menus.wifi` | `wifi_menu.sh` | `networksetup`, `ipconfig` |
 | Menus: VPN | `vpn` | `dotfiles.menus.vpn` | `vpn_menu.sh` | Shimo (AppleScript) |
+| Menus: Power | `power` | `dotfiles.menus.power` | `powermenu.sh` | System Events / loginwindow (AppleScript) |
 
 Each menu opens through its external trigger `show`. The darwin
 `~/.config/.settings/*_menu.sh` scripts (from
@@ -26,7 +27,24 @@ osascript -e 'tell application id "com.runningwithcrayons.Alfred" to run trigger
 
 Leader Key (`Cmd+Opt+Space`, i.e. Hyper + Option + Space) binds A/M/B/W/V
 to those scripts, matching Hyprland's `menus` submap. The clipboard entry (C)
-goes to ClipBook instead.
+goes to ClipBook instead. Power is bound to Hyper+Delete in Karabiner,
+matching Hyprland's `mainMod + Delete`.
+
+### Confirm stage (Power)
+
+The Power menu follows quickshell's `PowerMenu.qml`, plus a Sleep entry
+(`pmset sleepnow`). Lock and Sleep run immediately.
+Logout, Reboot and Shutdown first ask "Are you sure?". The action script
+re-opens the workflow through a second external trigger, `confirm`, passing
+the pending action as the argument. That trigger feeds a second script filter
+(`confirm.js`, with Alfred's own filtering off), which lists Yes and No. No
+re-opens the main list. To give another menu a confirm stage, add a
+`"confirm"` entry for it in `EXTRAS` in `generate.py`.
+
+Restart and shut down go through System Events, so apps with unsaved work
+can cancel them. Logout uses the `aevtrlgo` ("really log out") event, which
+skips the system's own confirmation dialog, because the menu has already
+asked.
 
 ## Layout
 
@@ -39,6 +57,7 @@ chezmoi/Library/Application Support/Alfred/Alfred.alfredpreferences/workflows/
 └── user.workflow.<uuid>/          # one per menu, generated
     ├── info.plist                 # external trigger -> script filter -> run script
     ├── filter.js                  # Script Filter (JXA): builds the item list
+    ├── confirm.js                 # optional confirm-stage Script Filter (Power)
     ├── executable_action.sh       # Run Script: performs the chosen item ("kind:value" arg)
     ├── icon.png                   # workflow icon
     └── icons/*.png                # per-item icons
@@ -84,5 +103,7 @@ a plain disc).
   quickshell items are missing.
 - **VPN:** the first action asks for Automation access so Alfred can control
   Shimo.
+- **Power:** the first action asks for Automation access so Alfred can
+  control System Events, and Logout also needs it for loginwindow.
 - Alfred rewrites `info.plist` if a workflow is edited in its GUI. Regenerate
   instead, to keep the chezmoi source authoritative.

@@ -235,6 +235,21 @@
                                 ]
                             },
                             {
+                                "description": "Hyper+delete_forward -> power menu (powermenu.sh)",
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "delete_forward",
+                                    "modifiers": {
+                                        "mandatory": {{ $mainMod | toJson }}
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "$HOME/.config/.settings/powermenu.sh"
+                                    }
+                                ]
+                            },
+                            {
                                 "description": "Hyper+C -> enter IDE submap (auto-exits after 1.5s idle)",
                                 "type": "basic",
                                 "from": {

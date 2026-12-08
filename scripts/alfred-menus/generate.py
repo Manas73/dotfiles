@@ -196,6 +196,58 @@ esac
 """
 
 
+POWER_JS = JS_PRELUDE + """
+// Lock and Sleep run immediately; the others go through the confirm filter
+// (confirm.js), like quickshell's PowerMenu "Are you sure?" step.
+function run() {
+    return JSON.stringify({ items: [
+        item("Lock", "Lock the screen", "do:lock", "lock"),
+        item("Sleep", "Put this Mac to sleep", "do:sleep", "sleep"),
+        item("Logout", "Log out of this session", "ask:logout", "logout"),
+        item("Reboot", "Restart this Mac", "ask:reboot", "reboot"),
+        item("Shutdown", "Shut down this Mac", "ask:shutdown", "shutdown"),
+    ] });
+}
+"""
+
+POWER_CONFIRM_JS = JS_PRELUDE + """
+const LABELS = { logout: "Log out", reboot: "Restart", shutdown: "Shut down" };
+
+function run(argv) {
+    const kind = (argv[0] || "").trim();
+    if (!LABELS[kind]) return JSON.stringify({ items: [item("Nothing to confirm", "", "back", "no", false)] });
+    return JSON.stringify({ items: [
+        item("Yes", `${LABELS[kind]} now`, `do:${kind}`, kind === "shutdown" ? "yes-destructive" : "yes"),
+        item("No", "Back to the power menu", "back", "no"),
+    ] });
+}
+"""
+
+POWER_SH = """#!/usr/bin/env bash
+# Alfred action for the power menu. Arg: "do:<kind>" | "ask:<kind>" | "back".
+set -euo pipefail
+alfred() {  # alfred <trigger> [argument]: re-open a stage of this workflow
+  osascript -e 'on run argv' \\
+            -e 'tell application id "com.runningwithcrayons.Alfred" to run trigger (item 1 of argv) in workflow "dotfiles.menus.power" with argument (item 2 of argv)' \\
+            -e 'end run' "$1" "${2:-}"
+}
+case "${1%%:*}" in
+  ask) alfred confirm "${1#*:}" ;;
+  back) alfred show ;;
+  do)
+    case "${1#*:}" in
+      lock) osascript -e 'tell application "System Events" to keystroke "q" using {control down, command down}' ;;
+      sleep) pmset sleepnow >/dev/null ;;
+      logout) osascript -e 'tell application "loginwindow" to «event aevtrlgo»' ;;
+      reboot) osascript -e 'tell application "System Events" to restart' ;;
+      shutdown) osascript -e 'tell application "System Events" to shut down' ;;
+    esac ;;
+esac
+"""
+
+DESTRUCTIVE = "FF5F57"  # macOS close-button red, for shutdown (quickshell marks it destructive)
+
+
 def with_current(icons):
     """Add an accent-tinted '<name>-current' variant for each (name, symbol)."""
     out = {}
@@ -235,12 +287,54 @@ WORKFLOWS = [
      "lock.shield",
      {"shield": ("lock.shield", WHITE), "shield-current": ("lock.shield", ACCENT),
       "disconnect": ("lock.open.fill", WHITE), "none": ("network.slash", WHITE)}),
+    ("Menus: Power", "power", "6F2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B06", "power", "Power", POWER_JS, POWER_SH,
+     "power",
+     {"lock": ("lock", WHITE), "sleep": ("moon", WHITE), "logout": ("rectangle.portrait.and.arrow.right", WHITE),
+      "reboot": ("arrow.clockwise", WHITE), "shutdown": ("power", DESTRUCTIVE),
+      "yes": ("checkmark", WHITE), "yes-destructive": ("checkmark", DESTRUCTIVE), "no": ("xmark", WHITE)}),
 ]
 
+# Per-workflow extras: the ~/.config/.settings script that opens it (default
+# <slug>_menu.sh) and an optional confirm stage (external trigger "confirm"
+# -> script filter running confirm.js with the trigger argument as query).
+EXTRAS = {
+    "power": {"settings": "powermenu.sh", "confirm": POWER_CONFIRM_JS},
+}
 
-def info_plist(name, slug, uuid, keyword, title):
+
+def info_plist(name, slug, uuid, keyword, title, extras):
     t, f, a = (p + uuid[1:] for p in ("A", "F", "C"))
     link = lambda dst: [{"destinationuid": dst, "modifiers": 0, "modifiersubtext": "", "vitoclose": False}]
+    trigger = lambda uid, tid: {"type": "alfred.workflow.trigger.external", "uid": uid, "version": 1,
+                                "config": {"availableviaurlhandler": False, "triggerid": tid}}
+    script_filter = lambda uid, kw, script, filters, ttl: {
+        "type": "alfred.workflow.input.scriptfilter", "uid": uid, "version": 3,
+        "config": {
+            "alfredfiltersresults": filters, "alfredfiltersresultsmatchmode": 0,
+            "argumenttreatemptyqueryasnil": True, "argumenttrimmode": 0, "argumenttype": 1,
+            "escaping": 102, "keyword": kw, "queuedelaycustom": 3,
+            "queuedelayimmediatelyinitially": True, "queuedelaymode": 0, "queuemode": 1,
+            "runningsubtext": "Loading…", "script": script,
+            "scriptargtype": 1, "scriptfile": "", "subtext": "", "title": ttl,
+            "type": 0, "withspace": True}}
+    objects = [
+        trigger(t, "show"),
+        script_filter(f, keyword, "osascript -l JavaScript ./filter.js", True, title),
+        {"type": "alfred.workflow.action.script", "uid": a, "version": 2,
+         "config": {"concurrently": False, "escaping": 102, "script": 'bash ./action.sh "$1"',
+                    "scriptargtype": 1, "scriptfile": "", "type": 0}},
+    ]
+    connections = {t: link(f), f: link(a)}
+    uidata = {t: {"xpos": 30, "ypos": 30}, f: {"xpos": 230, "ypos": 30}, a: {"xpos": 430, "ypos": 30}}
+    if "confirm" in extras:
+        ct, cf = ("B" + uuid[1:], "E" + uuid[1:])
+        # Alfred filtering off: the query is the pending action, not a search.
+        objects[2:2] = [trigger(ct, "confirm"),
+                        script_filter(cf, f"{keyword}-confirm", 'osascript -l JavaScript ./confirm.js "$1"',
+                                      False, "Are you sure?")]
+        connections.update({ct: link(cf), cf: link(a)})
+        uidata.update({ct: {"xpos": 30, "ypos": 170}, cf: {"xpos": 230, "ypos": 170}, a: {"xpos": 430, "ypos": 100}})
+    settings = extras.get("settings", f"{slug}_menu.sh")
     return {
         "bundleid": f"dotfiles.menus.{slug}",
         "category": "Tools",
@@ -248,29 +342,14 @@ def info_plist(name, slug, uuid, keyword, title):
         "description": f"{title} picker (mirrors Hyprland quickshell picker menu)",
         "disabled": False,
         "name": name,
-        "readme": f"Triggered by ~/.config/.settings/{slug}_menu.sh via external trigger 'show', or keyword '{keyword}'.",
+        "readme": f"Triggered by ~/.config/.settings/{settings} via external trigger 'show', or keyword '{keyword}'.",
         "version": "1.0",
         "webaddress": "",
         "variablesdontexport": [],
         "userconfigurationconfig": [],
-        "objects": [
-            {"type": "alfred.workflow.trigger.external", "uid": t, "version": 1,
-             "config": {"availableviaurlhandler": False, "triggerid": "show"}},
-            {"type": "alfred.workflow.input.scriptfilter", "uid": f, "version": 3,
-             "config": {
-                 "alfredfiltersresults": True, "alfredfiltersresultsmatchmode": 0,
-                 "argumenttreatemptyqueryasnil": True, "argumenttrimmode": 0, "argumenttype": 1,
-                 "escaping": 102, "keyword": keyword, "queuedelaycustom": 3,
-                 "queuedelayimmediatelyinitially": True, "queuedelaymode": 0, "queuemode": 1,
-                 "runningsubtext": "Loading…", "script": "osascript -l JavaScript ./filter.js",
-                 "scriptargtype": 1, "scriptfile": "", "subtext": "", "title": title,
-                 "type": 0, "withspace": True}},
-            {"type": "alfred.workflow.action.script", "uid": a, "version": 2,
-             "config": {"concurrently": False, "escaping": 102, "script": 'bash ./action.sh "$1"',
-                        "scriptargtype": 1, "scriptfile": "", "type": 0}},
-        ],
-        "connections": {t: link(f), f: link(a)},
-        "uidata": {t: {"xpos": 30, "ypos": 30}, f: {"xpos": 230, "ypos": 30}, a: {"xpos": 430, "ypos": 30}},
+        "objects": objects,
+        "connections": connections,
+        "uidata": uidata,
     }
 
 
@@ -279,8 +358,10 @@ for name, slug, uuid, keyword, title, js, shs, wf_icon, icons in WORKFLOWS:
     shutil.rmtree(os.path.join(d, "icons"), ignore_errors=True)  # drop icons no longer referenced
     os.makedirs(os.path.join(d, "icons"))
     with open(os.path.join(d, "info.plist"), "wb") as fh:
-        plistlib.dump(info_plist(name, slug, uuid, keyword, title), fh)
+        plistlib.dump(info_plist(name, slug, uuid, keyword, title, EXTRAS.get(slug, {})), fh)
     open(os.path.join(d, "filter.js"), "w").write(js)
+    if "confirm" in EXTRAS.get(slug, {}):
+        open(os.path.join(d, "confirm.js"), "w").write(EXTRAS[slug]["confirm"])
     shebang, rest = shs.split("\n", 1)
     note = "# Generated by scripts/alfred-menus/generate.py; edit there, not here.\n"
     open(os.path.join(d, "executable_action.sh"), "w").write(f"{shebang}\n{note}{rest}")
