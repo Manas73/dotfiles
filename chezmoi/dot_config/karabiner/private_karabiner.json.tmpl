@@ -234,7 +234,8 @@
                                             "name": "hypr_submap",
                                             "value": "ide"
                                         }
-                                    }
+                                    },
+                                        { "shell_command": "/opt/homebrew/bin/omniwmctl shell set submap ide" }
                                 ],
                                 "to_delayed_action": {
                                     "to_if_invoked": [
@@ -243,7 +244,8 @@
                                                 "name": "hypr_submap",
                                                 "value": "none"
                                             }
-                                        }
+                                        },
+                                            { "shell_command": "/opt/homebrew/bin/omniwmctl shell unset submap" }
                                     ]
                                 },
                                 "parameters": {
@@ -270,6 +272,7 @@
                                             "value": "none"
                                         }
                                     },
+                                        { "shell_command": "/opt/homebrew/bin/omniwmctl shell unset submap" },
                                     {
                                         "shell_command": "$HOME/.config/.settings/editor.sh"
                                     }
@@ -295,6 +298,7 @@
                                             "value": "none"
                                         }
                                     },
+                                        { "shell_command": "/opt/homebrew/bin/omniwmctl shell unset submap" },
                                     {
                                         "shell_command": "$HOME/.config/.settings/ide.sh"
                                     }
@@ -319,7 +323,8 @@
                                             "name": "hypr_submap",
                                             "value": "none"
                                         }
-                                    }
+                                    },
+                                        { "shell_command": "/opt/homebrew/bin/omniwmctl shell unset submap" }
                                 ]
                             },
                             {
@@ -514,7 +519,8 @@
                                             "name": "hypr_submap",
                                             "value": "none"
                                         }
-                                    }
+                                    },
+                                        { "shell_command": "/opt/homebrew/bin/omniwmctl shell unset submap" }
                                 ]
                             }
                         ]
