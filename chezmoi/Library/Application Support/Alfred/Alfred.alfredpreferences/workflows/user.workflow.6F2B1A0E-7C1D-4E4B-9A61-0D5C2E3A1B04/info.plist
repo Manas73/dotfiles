@@ -21,6 +21,32 @@
 				<false/>
 			</dict>
 		</array>
+		<key>BF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>EF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>EF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>CF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>FF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</key>
 		<array>
 			<dict>
@@ -112,6 +138,70 @@
 		<dict>
 			<key>config</key>
 			<dict>
+				<key>availableviaurlhandler</key>
+				<false/>
+				<key>triggerid</key>
+				<string>scan</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.external</string>
+			<key>uid</key>
+			<string>BF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>wifi-scan</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading…</string>
+				<key>script</key>
+				<string>osascript -l JavaScript ./scan.js "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string></string>
+				<key>title</key>
+				<string>Wi-Fi Scan</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>EF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
 				<key>concurrently</key>
 				<false/>
 				<key>escaping</key>
@@ -144,12 +234,26 @@
 			<key>ypos</key>
 			<integer>30</integer>
 		</dict>
+		<key>BF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</key>
+		<dict>
+			<key>xpos</key>
+			<integer>30</integer>
+			<key>ypos</key>
+			<integer>170</integer>
+		</dict>
 		<key>CF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</key>
 		<dict>
 			<key>xpos</key>
 			<integer>430</integer>
 			<key>ypos</key>
-			<integer>30</integer>
+			<integer>100</integer>
+		</dict>
+		<key>EF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</key>
+		<dict>
+			<key>xpos</key>
+			<integer>230</integer>
+			<key>ypos</key>
+			<integer>170</integer>
 		</dict>
 		<key>FF2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04</key>
 		<dict>

@@ -129,38 +129,88 @@ fi
 exit "$rc"
 """
 
-WIFI_JS = JS_PRELUDE + """
+WIFI_COMMON_JS = JS_PRELUDE + """
+// SSIDs come from WiFiMenuHelper.app (bundled in this workflow): macOS redacts
+// them for processes without Location access, which only an app bundle can get.
+ObjC.import("Foundation");
+const DIR = $.NSFileManager.defaultManager.currentDirectoryPath.js;
+
+function wifi(mode) {  // mode: "cached" (fast) | "scan" (fresh, a few seconds)
+    return JSON.parse(sh(`f=$(/usr/bin/mktemp); /usr/bin/open -W -g -n -a "${DIR}/WiFiMenuHelper.app" ` +
+        `--args ${mode} "$f"; /bin/cat "$f"; /bin/rm -f "$f"`));
+}
+const savedNetworks = (iface) => new Set(sh(`/usr/sbin/networksetup -listpreferredwirelessnetworks ${iface}`)
+    .split("\\n").slice(1).map((s) => s.trim()).filter(Boolean));
+const bars = (rssi) => rssi >= -55 ? "▂▄▆█" : rssi >= -67 ? "▂▄▆" : rssi >= -75 ? "▂▄" : "▂";
+const locationRow = () => item("Allow Location access", "macOS hides Wi-Fi names without it · ↵ open settings", "location", "location");
+"""
+
+WIFI_JS = WIFI_COMMON_JS + """
+// Main page: power, the current network, and saved networks that are in range.
 function run() {
-    const iface = sh("/usr/sbin/networksetup -listallhardwareports | /usr/bin/awk '/Wi-Fi/{getline; print $2; exit}'");
-    const on = /On$/.test(sh(`/usr/sbin/networksetup -getairportpower ${iface}`));
-    const items = [on
-        ? item("Disable Wi-Fi", `Turn Wi-Fi off (${iface})`, "power:off", "wifi-off")
-        : item("Enable Wi-Fi", `Turn Wi-Fi on (${iface})`, "power:on", "wifi")];
-    if (on) {
-        // macOS redacts the SSID unless `sudo ipconfig setverbose 1` has been run once.
-        let current = "";
-        try {
-            current = sh(`/usr/sbin/ipconfig getsummary ${iface} | /usr/bin/awk -F' : ' '/^ +SSID :/{print $2; exit}'`);
-        } catch (e) {}
-        if (current === "<redacted>") current = "";
-        if (current) items.push(item(current, "Connected", "", "wifi-current", false));
-        const known = sh(`/usr/sbin/networksetup -listpreferredwirelessnetworks ${iface}`)
-            .split("\\n").slice(1).map((s) => s.trim()).filter((s) => s && s !== current);
-        for (const ssid of known) items.push(item(ssid, "Known network · ↵ connect", `connect:${ssid}`, "wifi"));
-        items.push(item("New Connection", "Open Wi-Fi settings", "new", "new"));
+    const w = wifi("cached");
+    if (!w.power) return JSON.stringify({ items: [item("Enable Wi-Fi", "Turn Wi-Fi on", "power:on", "wifi")] });
+    const items = [item("Disable Wi-Fi", `Turn Wi-Fi off (${w.interface})`, "power:off", "wifi-off")];
+    if (!w.authorized) items.push(locationRow());
+    if (w.current) items.push(item(w.current, "Connected", "", "wifi-current", false));
+    const saved = savedNetworks(w.interface || "en0");
+    for (const n of w.networks) {
+        if (saved.has(n.ssid) && n.ssid !== w.current) {
+            items.push(item(n.ssid, `Known · ${bars(n.rssi)} · ↵ connect`, `connect:${n.ssid}`, "wifi"));
+        }
     }
+    items.push(item("Scan for networks", "Find new networks to join", "scan", "scan"));
+    return JSON.stringify({ items });
+}
+"""
+
+WIFI_SCAN_JS = WIFI_COMMON_JS + """
+// Scan page (external trigger "scan"): fresh scan, networks not saved yet.
+function run() {
+    const w = wifi("scan");
+    const items = [item("‹ Back", "Known networks", "back", "back"), item("Rescan", "Scan again", "scan", "rescan")];
+    if (!w.authorized) items.push(locationRow());
+    const saved = savedNetworks(w.interface || "en0");
+    const fresh = w.networks.filter((n) => !saved.has(n.ssid) && n.ssid !== w.current);
+    for (const n of fresh) {
+        items.push(item(n.ssid, `${n.secure ? "Secured" : "Open"} · ${bars(n.rssi)} · ↵ join`,
+            `join:${n.secure ? 1 : 0}:${n.ssid}`, n.secure ? "secure" : "open"));
+    }
+    if (!fresh.length && w.authorized) items.push(item("No new networks found", "", "", "wifi-off", false));
     return JSON.stringify({ items });
 }
 """
 
 WIFI_SH = """#!/usr/bin/env bash
-# Alfred action for the Wi-Fi picker. Arg: "power:<on|off>" | "connect:<ssid>" | "new".
-set -euo pipefail
+# Alfred action for the Wi-Fi picker. Arg: "power:<on|off>" | "connect:<ssid>" |
+# "join:<secure 0|1>:<ssid>" | "scan" | "back" | "location".
+set -uo pipefail
 iface=$(/usr/sbin/networksetup -listallhardwareports | /usr/bin/awk '/Wi-Fi/{getline; print $2; exit}')
+alfred() { osascript -e "tell application id \\"com.runningwithcrayons.Alfred\\" to run trigger \\"$1\\" in workflow \\"dotfiles.menus.wifi\\""; }
+# networksetup reports join failures on stdout (exit 0), so surface any output.
+report() { [ -n "$1" ] && osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Wi-Fi"' -e 'end run' "$1"; }
+
 case "${1%%:*}" in
   power) /usr/sbin/networksetup -setairportpower "$iface" "${1#*:}" ;;
-  connect) /usr/sbin/networksetup -setairportnetwork "$iface" "${1#*:}" ;;
-  new) open "x-apple.systempreferences:com.apple.wifi-settings-extension" ;;
+  connect) report "$(/usr/sbin/networksetup -setairportnetwork "$iface" "${1#*:}" 2>&1)" ;;
+  scan) alfred scan ;;
+  back) alfred show ;;
+  location) open "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices" ;;
+  join)
+    rest="${1#*:}"; secure="${rest%%:*}"; ssid="${rest#*:}"
+    if [ "$secure" = 1 ]; then
+      pass=$(osascript - "$ssid" <<'APPLESCRIPT'
+on run argv
+  set r to display dialog ("Password for “" & (item 1 of argv) & "”") default answer "" with hidden answer ¬
+    with title "Join Wi-Fi" buttons {"Cancel", "Join"} default button "Join"
+  return text returned of r
+end run
+APPLESCRIPT
+) || exit 0  # Cancel
+      report "$(/usr/sbin/networksetup -setairportnetwork "$iface" "$ssid" "$pass" 2>&1)"
+    else
+      report "$(/usr/sbin/networksetup -setairportnetwork "$iface" "$ssid" 2>&1)"
+    fi ;;
 esac
 """
 
@@ -382,7 +432,9 @@ WORKFLOWS = [
       "power-on": ("power", WHITE), "power-off": ("power", WHITE)}),
     ("Menus: Wi-Fi", "wifi", "6F2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04", "wifi", "Wi-Fi SSID", WIFI_JS, WIFI_SH,
      "wifi",
-     {**with_current({"wifi": "wifi"}), "wifi-off": ("wifi.slash", WHITE), "new": ("plus.circle", WHITE)}),
+     {**with_current({"wifi": "wifi"}), "wifi-off": ("wifi.slash", WHITE), "scan": ("magnifyingglass", WHITE),
+      "rescan": ("arrow.clockwise", WHITE), "back": ("chevron.left", WHITE), "secure": ("lock", WHITE),
+      "open": ("lock.open", WHITE), "location": ("location", WHITE)}),
     ("Menus: VPN", "vpn", "6F2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B05", "vpn", "VPN (Shimo)", VPN_JS, VPN_SH,
      "lock.shield",
      {"shield": ("lock.shield", WHITE), "shield-current": ("lock.shield", ACCENT),
@@ -396,13 +448,19 @@ WORKFLOWS = [
       "yes": ("checkmark", WHITE), "yes-destructive": ("checkmark", DESTRUCTIVE), "no": ("xmark", WHITE)}),
 ]
 
-# Per-workflow extras: the ~/.config/.settings script that opens it (default
-# <slug>_menu.sh) and an optional confirm stage (external trigger "confirm"
-# -> script filter running confirm.js with the trigger argument as query), and
-# "query": the filter gets Alfred's query as argv and does its own matching.
+# Per-workflow extras:
+#   "settings": the ~/.config/.settings script that opens it (default <slug>_menu.sh)
+#   "stage":    a second script filter reached via its own external trigger, with
+#               the trigger argument as its query (Alfred filtering off), e.g.
+#               Power's "Are you sure?" or Wi-Fi's scan results
+#   "query":    the main filter gets Alfred's query as argv and does its own matching
+#   "helper":   build wifi-helper/ into the workflow as WiFiMenuHelper.app
 EXTRAS = {
-    "power": {"settings": "powermenu.sh", "confirm": POWER_CONFIRM_JS},
+    "power": {"settings": "powermenu.sh",
+              "stage": {"trigger": "confirm", "file": "confirm.js", "title": "Are you sure?", "js": POWER_CONFIRM_JS}},
     "vpn": {"query": True},
+    "wifi": {"helper": True,
+             "stage": {"trigger": "scan", "file": "scan.js", "title": "Wi-Fi Scan", "js": WIFI_SCAN_JS}},
 }
 
 
@@ -431,12 +489,13 @@ def info_plist(name, slug, uuid, keyword, title, extras):
     ]
     connections = {t: link(f), f: link(a)}
     uidata = {t: {"xpos": 30, "ypos": 30}, f: {"xpos": 230, "ypos": 30}, a: {"xpos": 430, "ypos": 30}}
-    if "confirm" in extras:
+    if "stage" in extras:
+        stage = extras["stage"]
         ct, cf = ("B" + uuid[1:], "E" + uuid[1:])
-        # Alfred filtering off: the query is the pending action, not a search.
-        objects[2:2] = [trigger(ct, "confirm"),
-                        script_filter(cf, f"{keyword}-confirm", 'osascript -l JavaScript ./confirm.js "$1"',
-                                      False, "Are you sure?")]
+        # Alfred filtering off: the query is the trigger argument, not a search.
+        objects[2:2] = [trigger(ct, stage["trigger"]),
+                        script_filter(cf, f"{keyword}-{stage['trigger']}",
+                                      f'osascript -l JavaScript ./{stage["file"]} "$1"', False, stage["title"])]
         connections.update({ct: link(cf), cf: link(a)})
         uidata.update({ct: {"xpos": 30, "ypos": 170}, cf: {"xpos": 230, "ypos": 170}, a: {"xpos": 430, "ypos": 100}})
     settings = extras.get("settings", f"{slug}_menu.sh")
@@ -458,6 +517,40 @@ def info_plist(name, slug, uuid, keyword, title, extras):
     }
 
 
+HELPER_SRC = HERE / "wifi-helper"
+
+
+def build_helper(d):
+    """Build wifi-helper/ into <d>/WiFiMenuHelper.app (chezmoi source naming).
+
+    Location access is granted per code signature, and an ad-hoc signature
+    changes with every build, so only rebuild when the sources change
+    (helper.sha256) to avoid re-prompting for Location access.
+    """
+    import hashlib, tempfile
+    digest = hashlib.sha256(b"".join((HELPER_SRC / p).read_bytes() for p in ("main.swift", "Info.plist"))).hexdigest()
+    stamp, app = Path(d) / "helper.sha256", Path(d) / "WiFiMenuHelper.app"
+    if app.exists() and stamp.exists() and stamp.read_text().strip() == digest:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        built = Path(tmp) / "WiFiMenuHelper.app"
+        (built / "Contents/MacOS").mkdir(parents=True)
+        shutil.copy(HELPER_SRC / "Info.plist", built / "Contents/Info.plist")
+        subprocess.run(["swiftc", "-O", "-target", "arm64-apple-macos14", "-o",
+                        str(built / "Contents/MacOS/WiFiMenuHelper"), str(HELPER_SRC / "main.swift")], check=True)
+        subprocess.run(["codesign", "--force", "--sign", "-", str(built)], check=True, capture_output=True)
+        shutil.rmtree(app, ignore_errors=True)
+        for src in built.rglob("*"):
+            if src.is_file():
+                rel = src.relative_to(built)
+                name = ("executable_" if os.access(src, os.X_OK) else "") + rel.name
+                dst = app / rel.parent / name
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(src, dst)
+    stamp.write_text(digest + "\n")
+    print(f"  built {os.path.relpath(app, HERE.parents[1])}")
+
+
 for name, slug, uuid, keyword, title, js, shs, wf_icon, icons in WORKFLOWS:
     d = os.path.join(ROOT, f"user.workflow.{uuid}")
     shutil.rmtree(os.path.join(d, "icons"), ignore_errors=True)  # drop icons no longer referenced
@@ -465,8 +558,11 @@ for name, slug, uuid, keyword, title, js, shs, wf_icon, icons in WORKFLOWS:
     with open(os.path.join(d, "info.plist"), "wb") as fh:
         plistlib.dump(info_plist(name, slug, uuid, keyword, title, EXTRAS.get(slug, {})), fh)
     open(os.path.join(d, "filter.js"), "w").write(js)
-    if "confirm" in EXTRAS.get(slug, {}):
-        open(os.path.join(d, "confirm.js"), "w").write(EXTRAS[slug]["confirm"])
+    if "stage" in EXTRAS.get(slug, {}):
+        stage = EXTRAS[slug]["stage"]
+        open(os.path.join(d, stage["file"]), "w").write(stage["js"])
+    if EXTRAS.get(slug, {}).get("helper"):
+        build_helper(d)
     shebang, rest = shs.split("\n", 1)
     note = "# Generated by scripts/alfred-menus/generate.py; edit there, not here.\n"
     open(os.path.join(d, "executable_action.sh"), "w").write(f"{shebang}\n{note}{rest}")

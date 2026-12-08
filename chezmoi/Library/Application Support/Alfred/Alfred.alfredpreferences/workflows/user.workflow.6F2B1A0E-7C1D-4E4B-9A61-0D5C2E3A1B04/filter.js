@@ -6,24 +6,33 @@ const sh = (cmd) => app.doShellScript(cmd, { alteringLineEndings: false }).trim(
 const item = (title, subtitle, arg, icon, valid = true) =>
     ({ title, subtitle, arg, valid, icon: { path: `icons/${icon}.png` } });
 
+// SSIDs come from WiFiMenuHelper.app (bundled in this workflow): macOS redacts
+// them for processes without Location access, which only an app bundle can get.
+ObjC.import("Foundation");
+const DIR = $.NSFileManager.defaultManager.currentDirectoryPath.js;
+
+function wifi(mode) {  // mode: "cached" (fast) | "scan" (fresh, a few seconds)
+    return JSON.parse(sh(`f=$(/usr/bin/mktemp); /usr/bin/open -W -g -n -a "${DIR}/WiFiMenuHelper.app" ` +
+        `--args ${mode} "$f"; /bin/cat "$f"; /bin/rm -f "$f"`));
+}
+const savedNetworks = (iface) => new Set(sh(`/usr/sbin/networksetup -listpreferredwirelessnetworks ${iface}`)
+    .split("\n").slice(1).map((s) => s.trim()).filter(Boolean));
+const bars = (rssi) => rssi >= -55 ? "▂▄▆█" : rssi >= -67 ? "▂▄▆" : rssi >= -75 ? "▂▄" : "▂";
+const locationRow = () => item("Allow Location access", "macOS hides Wi-Fi names without it · ↵ open settings", "location", "location");
+
+// Main page: power, the current network, and saved networks that are in range.
 function run() {
-    const iface = sh("/usr/sbin/networksetup -listallhardwareports | /usr/bin/awk '/Wi-Fi/{getline; print $2; exit}'");
-    const on = /On$/.test(sh(`/usr/sbin/networksetup -getairportpower ${iface}`));
-    const items = [on
-        ? item("Disable Wi-Fi", `Turn Wi-Fi off (${iface})`, "power:off", "wifi-off")
-        : item("Enable Wi-Fi", `Turn Wi-Fi on (${iface})`, "power:on", "wifi")];
-    if (on) {
-        // macOS redacts the SSID unless `sudo ipconfig setverbose 1` has been run once.
-        let current = "";
-        try {
-            current = sh(`/usr/sbin/ipconfig getsummary ${iface} | /usr/bin/awk -F' : ' '/^ +SSID :/{print $2; exit}'`);
-        } catch (e) {}
-        if (current === "<redacted>") current = "";
-        if (current) items.push(item(current, "Connected", "", "wifi-current", false));
-        const known = sh(`/usr/sbin/networksetup -listpreferredwirelessnetworks ${iface}`)
-            .split("\n").slice(1).map((s) => s.trim()).filter((s) => s && s !== current);
-        for (const ssid of known) items.push(item(ssid, "Known network · ↵ connect", `connect:${ssid}`, "wifi"));
-        items.push(item("New Connection", "Open Wi-Fi settings", "new", "new"));
+    const w = wifi("cached");
+    if (!w.power) return JSON.stringify({ items: [item("Enable Wi-Fi", "Turn Wi-Fi on", "power:on", "wifi")] });
+    const items = [item("Disable Wi-Fi", `Turn Wi-Fi off (${w.interface})`, "power:off", "wifi-off")];
+    if (!w.authorized) items.push(locationRow());
+    if (w.current) items.push(item(w.current, "Connected", "", "wifi-current", false));
+    const saved = savedNetworks(w.interface || "en0");
+    for (const n of w.networks) {
+        if (saved.has(n.ssid) && n.ssid !== w.current) {
+            items.push(item(n.ssid, `Known · ${bars(n.rssi)} · ↵ connect`, `connect:${n.ssid}`, "wifi"));
+        }
     }
+    items.push(item("Scan for networks", "Find new networks to join", "scan", "scan"));
     return JSON.stringify({ items });
 }
