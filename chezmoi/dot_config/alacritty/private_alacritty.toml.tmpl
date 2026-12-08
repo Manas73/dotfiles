@@ -73,6 +73,10 @@ dynamic_title = false
 blur = true
 opacity = 0.75
 title = "Alacritty"
+{{- if eq .chezmoi.os "darwin" }}
+# Send Option as Alt (e.g. for Zellij's Alt binds) instead of typing ˜ ≈ etc.
+option_as_alt = "Both"
+{{- end }}
 
 [window.padding]
 x = 10
