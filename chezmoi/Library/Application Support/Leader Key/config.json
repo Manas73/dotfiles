@@ -1,59 +1,40 @@
 {
   "actions" : [
     {
-      "key" : "enter",
-      "label" : "Terminal",
+      "key" : "a",
+      "label" : "Audio",
       "type" : "command",
-      "value" : "~/.config/.settings/terminal.sh"
-    },
-    {
-      "actions" : [
-        {
-          "key" : "1",
-          "label" : "Editor",
-          "type" : "command",
-          "value" : "~/.config/.settings/editor.sh"
-        },
-        {
-          "key" : "2",
-          "label" : "IDE",
-          "type" : "command",
-          "value" : "~/.config/.settings/ide.sh"
-        }
-      ],
-      "key" : "c",
-      "label" : "IDE",
-      "type" : "group"
+      "value" : "~/.config/.settings/audio_menu.sh"
     },
     {
       "key" : "b",
-      "label" : "Browser",
+      "label" : "Bluetooth",
       "type" : "command",
-      "value" : "~/.config/.settings/browser.sh"
+      "value" : "~/.config/.settings/bluetooth_menu.sh"
     },
     {
-      "key" : "d",
-      "label" : "File Manager",
+      "key" : "c",
+      "label" : "Clipboard",
       "type" : "command",
-      "value" : "~/.config/.settings/file_manager.sh"
+      "value" : "~/.config/.settings/clipboard.sh"
     },
     {
       "key" : "m",
-      "label" : "Work Messenger",
+      "label" : "Microphone",
       "type" : "command",
-      "value" : "~/.config/.settings/work_messenger.sh"
+      "value" : "~/.config/.settings/microphone_menu.sh"
     },
     {
-      "key" : "g",
-      "label" : "Git Client",
+      "key" : "v",
+      "label" : "VPN",
       "type" : "command",
-      "value" : "~/.config/.settings/git_client.sh"
+      "value" : "~/.config/.settings/vpn_menu.sh"
     },
     {
-      "key" : "",
-      "label" : "Screenshot",
+      "key" : "w",
+      "label" : "Wi-Fi",
       "type" : "command",
-      "value" : "~/.config/.settings/screenshot.sh"
+      "value" : "~/.config/.settings/wifi_menu.sh"
     }
   ],
   "type" : "group"
