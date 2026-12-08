@@ -1,3 +1,5 @@
+{{- /* mainMod: the Hyper key (Left Cmd / Caps Lock -> cmd+ctrl+opt), mirrors hyprland mainMod */ -}}
+{{- $mainMod := list "left_command" "left_control" "left_option" -}}
 {
     "machine_specific": { "krbn-d21d55c9-0149-4c26-85fc-932463e6b4f6": { "external_editor_path": "/Applications/Zed.app" } },
     "profiles": [
@@ -36,7 +38,7 @@
                                 "description": "Hyper+Q -> Cmd+Q (quit app).",
                                 "from": {
                                     "key_code": "q",
-                                    "modifiers": { "mandatory": ["left_command", "left_control", "left_option"] }
+                                    "modifiers": { "mandatory": {{ $mainMod | toJson }} }
                                 },
                                 "to": [
                                     {
@@ -57,7 +59,7 @@
                                 "description": "Hyper + physical Option + Space -> Cmd+Opt+Space.",
                                 "from": {
                                     "key_code": "spacebar",
-                                    "modifiers": { "mandatory": ["left_command", "left_control", "left_option"] }
+                                    "modifiers": { "mandatory": {{ $mainMod | toJson }} }
                                 },
                                 "to": [
                                     {
@@ -105,7 +107,7 @@
                             {
                                 "from": {
                                     "key_code": "s",
-                                    "modifiers": { "mandatory": ["left_command", "left_option", "left_control"] }
+                                    "modifiers": { "mandatory": {{ $mainMod | toJson }} }
                                 },
                                 "to": [{ "shell_command": "/opt/homebrew/bin/omniwmctl command switch-workspace anywhere 11" }],
                                 "type": "basic"
@@ -113,7 +115,7 @@
                             {
                                 "from": {
                                     "key_code": "s",
-                                    "modifiers": { "mandatory": ["left_command", "left_option", "left_control", "shift"] }
+                                    "modifiers": { "mandatory": {{ append $mainMod "shift" | toJson }} }
                                 },
                                 "to": [{ "shell_command": "/opt/homebrew/bin/omniwmctl command move-to-workspace 11" }],
                                 "type": "basic"
@@ -148,11 +150,7 @@
                                 "from": {
                                     "key_code": "return_or_enter",
                                     "modifiers": {
-                                        "mandatory": [
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
+                                        "mandatory": {{ $mainMod | toJson }}
                                     }
                                 },
                                 "to": [
@@ -167,11 +165,7 @@
                                 "from": {
                                     "key_code": "d",
                                     "modifiers": {
-                                        "mandatory": [
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
+                                        "mandatory": {{ $mainMod | toJson }}
                                     }
                                 },
                                 "to": [
@@ -186,11 +180,7 @@
                                 "from": {
                                     "key_code": "b",
                                     "modifiers": {
-                                        "mandatory": [
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
+                                        "mandatory": {{ $mainMod | toJson }}
                                     }
                                 },
                                 "to": [
@@ -205,11 +195,7 @@
                                 "from": {
                                     "key_code": "m",
                                     "modifiers": {
-                                        "mandatory": [
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
+                                        "mandatory": {{ $mainMod | toJson }}
                                     }
                                 },
                                 "to": [
@@ -224,11 +210,7 @@
                                 "from": {
                                     "key_code": "g",
                                     "modifiers": {
-                                        "mandatory": [
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
+                                        "mandatory": {{ $mainMod | toJson }}
                                     }
                                 },
                                 "to": [
@@ -243,11 +225,7 @@
                                 "from": {
                                     "key_code": "c",
                                     "modifiers": {
-                                        "mandatory": [
-                                            "left_command",
-                                            "left_control",
-                                            "left_option"
-                                        ]
+                                        "mandatory": {{ $mainMod | toJson }}
                                     }
                                 },
                                 "to": [
@@ -2206,7 +2184,7 @@
                             {
                                 "from": {
                                     "key_code": "end",
-                                    "modifiers": { "mandatory": ["left_command", "control", "option"] }
+                                    "modifiers": { "mandatory": {{ $mainMod | toJson }} }
                                 },
                                 "to": [
                                     {
