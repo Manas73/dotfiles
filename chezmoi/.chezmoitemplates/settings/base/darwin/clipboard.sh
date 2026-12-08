@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
-# Clipboard popup relies on KDE Klipper (qdbus).
-# Linux-only on this dotfiles setup; provided as a no-op on macOS for parity.
-exit 0
+# ClipBook: trigger its "Show History" shortcut (Cmd+Opt+Ctrl+C).
+# Synthesized keystrokes bypass Karabiner, so this still reaches ClipBook
+# even though Hyper+C is remapped to the IDE submap there.
+osascript -e 'tell application "System Events" to keystroke "c" using {command down, option down, control down}'
