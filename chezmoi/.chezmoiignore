@@ -35,6 +35,7 @@
 {{- if ne .chezmoi.os "darwin" }}
 .config/omniwm
 Library/Application\ Support/Leader\ Key/
+Library/Application\ Support/Alfred/
 {{- end }}
 
 {{/* Personal SSH keys only on profile=personal. Any other profile (turing, …) skips these so work machines stay clean. */}}
