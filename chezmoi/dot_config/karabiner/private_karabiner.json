@@ -140,6 +140,408 @@
                         ]
                     },
                     {
+                        "description": "Hyprland parity: application launchers + IDE submap",
+                        "manipulators": [
+                            {
+                                "description": "Hyper+return_or_enter -> terminal (terminal.sh)",
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "return_or_enter",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "left_control",
+                                            "left_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "$HOME/.config/.settings/terminal.sh"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "Hyper+d -> file manager (file_manager.sh)",
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "d",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "left_control",
+                                            "left_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "$HOME/.config/.settings/file_manager.sh"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "Hyper+b -> browser (browser.sh)",
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "b",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "left_control",
+                                            "left_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "$HOME/.config/.settings/browser.sh"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "Hyper+m -> work messenger (work_messenger.sh)",
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "m",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "left_control",
+                                            "left_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "$HOME/.config/.settings/work_messenger.sh"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "Hyper+g -> git client (git_client.sh)",
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "g",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "left_control",
+                                            "left_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "$HOME/.config/.settings/git_client.sh"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "Hyper+C -> enter IDE submap (auto-exits after 1.5s idle)",
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "c",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "left_command",
+                                            "left_control",
+                                            "left_option"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "hypr_submap",
+                                            "value": "ide"
+                                        }
+                                    }
+                                ],
+                                "to_delayed_action": {
+                                    "to_if_invoked": [
+                                        {
+                                            "set_variable": {
+                                                "name": "hypr_submap",
+                                                "value": "none"
+                                            }
+                                        }
+                                    ]
+                                },
+                                "parameters": {
+                                    "basic.to_delayed_action_delay_milliseconds": 1500
+                                }
+                            },
+                            {
+                                "description": "IDE submap: 1 -> editor (editor.sh)",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "1"
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "hypr_submap",
+                                            "value": "none"
+                                        }
+                                    },
+                                    {
+                                        "shell_command": "$HOME/.config/.settings/editor.sh"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: 2 -> IDE (ide.sh)",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "2"
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "hypr_submap",
+                                            "value": "none"
+                                        }
+                                    },
+                                    {
+                                        "shell_command": "$HOME/.config/.settings/ide.sh"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: Escape -> exit",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "escape"
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "hypr_submap",
+                                            "value": "none"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: left_shift passes through (stay in submap)",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_shift",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_shift"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: right_shift passes through (stay in submap)",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "right_shift",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "right_shift"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: left_control passes through (stay in submap)",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_control",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_control"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: right_control passes through (stay in submap)",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "right_control",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "right_control"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: right_option passes through (stay in submap)",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "right_option",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "right_option"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: right_command passes through (stay in submap)",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "right_command",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "right_command"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: fn passes through (stay in submap)",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "fn",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "fn"
+                                    }
+                                ]
+                            },
+                            {
+                                "description": "IDE submap: any other key -> no-op, exit",
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "hypr_submap",
+                                        "value": "ide"
+                                    }
+                                ],
+                                "from": {
+                                    "any": "key_code",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "hypr_submap",
+                                            "value": "none"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "Ctrl for editing and text movement, all Ctrl shortcuts in Chrome/Vivaldi (terminals & PyCharm untouched)",
                         "manipulators": [
                             {
