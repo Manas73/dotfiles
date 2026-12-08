@@ -220,6 +220,21 @@
                                 ]
                             },
                             {
+                                "description": "Hyper+print_screen -> screenshot (screenshot.sh)",
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "print_screen",
+                                    "modifiers": {
+                                        "mandatory": {{ $mainMod | toJson }}
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "$HOME/.config/.settings/screenshot.sh"
+                                    }
+                                ]
+                            },
+                            {
                                 "description": "Hyper+C -> enter IDE submap (auto-exits after 1.5s idle)",
                                 "type": "basic",
                                 "from": {
