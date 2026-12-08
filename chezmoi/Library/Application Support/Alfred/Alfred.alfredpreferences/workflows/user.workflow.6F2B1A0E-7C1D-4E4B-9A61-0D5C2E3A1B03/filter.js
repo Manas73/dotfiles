@@ -35,6 +35,7 @@ function run() {
         for (const d of devices(info.device_not_connected)) {
             items.push(item(d.name, `↵ connect · ${d.address}`, `connect:${d.address}`, d.kind));
         }
+        items.push(item("Scan for devices", "Find new devices to pair", "scan", "scan"));
     }
     return JSON.stringify({ items });
 }

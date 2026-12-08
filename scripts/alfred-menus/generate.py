@@ -105,26 +105,72 @@ function run() {
         for (const d of devices(info.device_not_connected)) {
             items.push(item(d.name, `↵ connect · ${d.address}`, `connect:${d.address}`, d.kind));
         }
+        items.push(item("Scan for devices", "Find new devices to pair", "scan", "scan"));
     }
     return JSON.stringify({ items });
 }
 """
 
+BT_SCAN_JS = JS_PRELUDE + """
+// Scan page (external trigger "scan"): discoverable devices that aren't paired.
+// Devices only show up while in pairing mode. The inquiry needs Alfred's
+// Bluetooth access; without it macOS aborts blueutil, so offer the settings page.
+const BU = "/opt/homebrew/bin/blueutil";
+const norm = (a) => (a || "").toLowerCase().replace(/[^0-9a-f]/g, "");
+
+function run() {
+    const items = [item("‹ Back", "Paired devices", "back", "back"), item("Rescan", "Scan again", "scan", "rescan")];
+    let found, paired;
+    try {
+        found = JSON.parse(sh(`${BU} --inquiry 8 --format json`) || "[]");
+        paired = new Set(JSON.parse(sh(`${BU} --paired --format json`) || "[]").map((d) => norm(d.address)));
+    } catch (e) {
+        items.push(item("Allow Bluetooth access for Alfred", "Scanning needs it · ↵ open settings", "privacy", "device"));
+        return JSON.stringify({ items });
+    }
+    const fresh = found.filter((d) => !paired.has(norm(d.address)));
+    for (const d of fresh) {
+        items.push(item(d.name || d.address, `${d.address} · ↵ pair & connect`, `pair:${d.address}`, "device"));
+    }
+    if (!fresh.length) items.push(item("No new devices found", "Put the device in pairing mode, then Rescan", "", "device", false));
+    return JSON.stringify({ items });
+}
+"""
+
 BT_SH = """#!/usr/bin/env bash
-# Alfred action for the Bluetooth picker. Arg: "power:<0|1>" | "connect:<addr>" | "disconnect:<addr>".
+# Alfred action for the Bluetooth picker. Arg: "power:<0|1>" | "connect:<addr>" |
+# "disconnect:<addr>" | "pair:<addr>" | "scan" | "back" | "privacy".
 # blueutil needs Bluetooth access for Alfred; without it macOS aborts it (exit 134),
 # so open the privacy pane where Alfred can be granted access.
 set -uo pipefail
 BU=/opt/homebrew/bin/blueutil
 val="${1#*:}"
+alfred() { osascript -e "tell application id \\"com.runningwithcrayons.Alfred\\" to run trigger \\"$1\\" in workflow \\"dotfiles.menus.bluetooth\\""; }
+notify() { osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Bluetooth"' -e 'end run' "$1"; }
+privacy() { open "x-apple.systempreferences:com.apple.preference.security?Privacy_Bluetooth"; }
+
 case "${1%%:*}" in
+  scan) alfred scan; exit 0 ;;
+  back) alfred show; exit 0 ;;
+  privacy) privacy; exit 0 ;;
   power) "$BU" -p "$val" ;;
   connect) "$BU" --connect "$val" ;;
   disconnect) "$BU" --disconnect "$val" ;;
+  pair)
+    # No PIN prompt here: Alfred gives blueutil no input, so legacy PIN pairing
+    # fails and is reported; modern (SSP) devices pair without one.
+    if out=$("$BU" --pair "$val" </dev/null 2>&1) && out=$("$BU" --connect "$val" 2>&1); then
+      notify "Paired and connected $val"
+    else
+      rc=$?
+      [ "$rc" -eq 134 ] && { privacy; exit "$rc"; }
+      notify "Pairing $val failed: ${out:-exit $rc}"
+    fi
+    exit 0 ;;
 esac
 rc=$?
 if [ "$rc" -eq 134 ]; then
-  open "x-apple.systempreferences:com.apple.preference.security?Privacy_Bluetooth"
+  privacy
 fi
 exit "$rc"
 """
@@ -429,7 +475,8 @@ WORKFLOWS = [
      {**with_current({"headphones": "headphones", "mouse": "computermouse.fill", "keyboard": "keyboard.fill",
                       "speaker": "hifispeaker", "gamepad": "gamecontroller.fill",
                       "device": "dot.radiowaves.left.and.right"}),
-      "power-on": ("power", WHITE), "power-off": ("power", WHITE)}),
+      "power-on": ("power", WHITE), "power-off": ("power", WHITE), "scan": ("magnifyingglass", WHITE),
+      "rescan": ("arrow.clockwise", WHITE), "back": ("chevron.left", WHITE)}),
     ("Menus: Wi-Fi", "wifi", "6F2B1A0E-7C1D-4E4B-9A61-0D5C2E3A1B04", "wifi", "Wi-Fi SSID", WIFI_JS, WIFI_SH,
      "wifi",
      {**with_current({"wifi": "wifi"}), "wifi-off": ("wifi.slash", WHITE), "scan": ("magnifyingglass", WHITE),
@@ -459,6 +506,7 @@ EXTRAS = {
     "power": {"settings": "powermenu.sh",
               "stage": {"trigger": "confirm", "file": "confirm.js", "title": "Are you sure?", "js": POWER_CONFIRM_JS}},
     "vpn": {"query": True},
+    "bluetooth": {"stage": {"trigger": "scan", "file": "scan.js", "title": "Bluetooth Scan", "js": BT_SCAN_JS}},
     "wifi": {"helper": True,
              "stage": {"trigger": "scan", "file": "scan.js", "title": "Wi-Fi Scan", "js": WIFI_SCAN_JS}},
 }

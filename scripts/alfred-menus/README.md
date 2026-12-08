@@ -12,7 +12,7 @@ workflows live in the chezmoi source under
 |---|---|---|---|---|
 | Menus: Audio | `audio` | `dotfiles.menus.audio` | `audio_menu.sh` | `SwitchAudioSource`, AppleScript volume |
 | Menus: Microphone | `mic` | `dotfiles.menus.microphone` | `microphone_menu.sh` | `SwitchAudioSource`, AppleScript input volume |
-| Menus: Bluetooth | `bt` | `dotfiles.menus.bluetooth` | `bluetooth_menu.sh` | `system_profiler` (list), `blueutil` (actions) |
+| Menus: Bluetooth | `bt` | `dotfiles.menus.bluetooth` | `bluetooth_menu.sh` | `system_profiler` (list), `blueutil` (scan, actions) |
 | Menus: Wi-Fi | `wifi` | `dotfiles.menus.wifi` | `wifi_menu.sh` | `WiFiMenuHelper.app` (CoreWLAN), `networksetup` |
 | Menus: VPN | `vpn` | `dotfiles.menus.vpn` | `vpn_menu.sh` | Shimo (AppleScript) |
 | Menus: Power | `power` | `dotfiles.menus.power` | `powermenu.sh` | System Events / loginwindow (AppleScript) |
@@ -41,6 +41,20 @@ the pending action as the argument. That trigger feeds a second script filter
 re-opens the main list. To give another menu a second stage, add a `"stage"`
 entry for it in `EXTRAS` in `generate.py` (trigger name, script file, title,
 JavaScript).
+
+### Bluetooth: paired devices and scan
+
+- **Main page:** power, connected devices, then paired devices, plus "Scan
+  for devices" at the bottom. Unlike Wi-Fi, this can't filter to "known and
+  in range": paired devices don't advertise themselves, so a scan can't tell
+  whether a disconnected one is nearby.
+- **Scan page** (`scan` stage): `blueutil --inquiry 8` lists discoverable
+  devices that aren't paired. A device only shows up while it's in pairing
+  mode. Enter pairs (`blueutil --pair`) and then connects, and reports the
+  result as a notification. There's no PIN prompt: devices that need a legacy
+  PIN fail with a notification, while modern devices pair without one. The
+  page also has ‹ Back and Rescan rows. If Alfred has no Bluetooth access,
+  the page offers to open the privacy settings instead.
 
 ### Wi-Fi: known networks and scan
 
