@@ -572,6 +572,11 @@ package_catalog:
       provider: pacman
       packages: [nvtop]
 
+  omnissa-horizon-client:
+    darwin:
+      provider: cask
+      packages: [omnissa-horizon-client]
+
   omniwm:
     darwin:
       provider: brew

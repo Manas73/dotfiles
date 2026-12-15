@@ -21,6 +21,11 @@ profiles:
   - development
   - omniwm
 
+# Recipe-local apps (unioned after profile bundles; resolve via
+# group_vars/all/package_catalog.yml).
+apps:
+  - omnissa-horizon-client
+
 # Desktop wallpaper. Image is Chezmoi-managed under ~/.config/.settings/;
 # the wallpaper role applies it after chezmoi (osascript on Darwin).
 wallpaper:
