@@ -1500,7 +1500,7 @@ local settings: OmniWMSettings = {
     workspaces = {
         {
             id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0",
-            layoutType = "dwindle",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "secondary",
             },
@@ -1548,7 +1548,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "E9B9744C-87F8-4235-8A22-365ED6C9262B",
-            layoutType = "default",
+            layoutType = "dwindle",
             monitorAssignment = {
                 type = "main",
             },
@@ -1556,7 +1556,7 @@ local settings: OmniWMSettings = {
         },
         {
             id = "68D12E33-F866-4545-BD61-A61E2DC856F6",
-            layoutType = "default",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
