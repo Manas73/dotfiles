@@ -1,4 +1,5 @@
 [tools]
+antigravity-cli = "1.6.1"
 atuin = "18.25.1"
 aws-cli = { version = "2.42.7", symlink_bins = "true" }
 bat = "0.27.0"

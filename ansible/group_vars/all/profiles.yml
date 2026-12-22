@@ -60,6 +60,7 @@ profiles_catalog:
 
   development:
     apps:
+      - antigravity
       - beadbox
       - beads
       - bruno

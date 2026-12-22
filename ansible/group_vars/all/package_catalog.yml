@@ -54,6 +54,17 @@ package_catalog:
       provider: cask
       packages: [alfred]
 
+  antigravity:
+    all:
+      provider: mise
+      packages: ["antigravity-cli@latest"]
+    arch:
+      provider: aur
+      packages: [antigravity]
+    darwin:
+      provider: cask
+      packages: [antigravity]
+
   atuin:
     all:
       provider: mise
