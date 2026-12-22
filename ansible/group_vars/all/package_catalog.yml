@@ -95,6 +95,12 @@ package_catalog:
       provider: cask
       packages: [bazecor]
 
+  beadbox:
+    darwin:
+      provider: cask
+      packages: [beadbox]
+      taps: [beadbox/cask]
+
   beads:
     all:
       provider: mise
