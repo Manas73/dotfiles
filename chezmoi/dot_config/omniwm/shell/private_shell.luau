@@ -5,6 +5,7 @@ return {
                 "workspaces",
                 "submap",
                 "system-stats",
+                "keep-awake",
             },
             hiddenBar = {
                 enabled = false,
