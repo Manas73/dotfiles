@@ -3,74 +3,74 @@
 lockfile_version = 2
 
 [[tools.antigravity-cli]]
-version = "1.6.1"
+version = "1.6.3"
 backend = "aqua:google-antigravity/antigravity-cli"
-specifiers = ["1.6.1"]
+specifiers = ["1.6.3"]
 
 [tools.antigravity-cli."platforms.linux-arm64"]
-checksum = "sha256:ca5075ade756035c111c4e7a94387e28aa51d07e2eba7f3cdebd44a01ae895aa"
+checksum = "sha256:5706f8bdf8214035790e93fd4c334a330c139fe1b1812ec56eb41c0d322e6fac"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205262"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654652"
 
 [tools.antigravity-cli."platforms.linux-arm64-musl"]
-checksum = "sha256:ca5075ade756035c111c4e7a94387e28aa51d07e2eba7f3cdebd44a01ae895aa"
+checksum = "sha256:5706f8bdf8214035790e93fd4c334a330c139fe1b1812ec56eb41c0d322e6fac"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205262"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654652"
 
 [tools.antigravity-cli."platforms.linux-x64"]
-checksum = "sha256:773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b"
+checksum = "sha256:1896de6a1430d1d3d2441dacba76750fa1c525186acb7bdba4fd1a17d727417d"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205274"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654631"
 
 [tools.antigravity-cli."platforms.linux-x64-baseline"]
-checksum = "sha256:773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b"
+checksum = "sha256:1896de6a1430d1d3d2441dacba76750fa1c525186acb7bdba4fd1a17d727417d"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205274"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654631"
 
 [tools.antigravity-cli."platforms.linux-x64-musl"]
-checksum = "sha256:773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b"
+checksum = "sha256:1896de6a1430d1d3d2441dacba76750fa1c525186acb7bdba4fd1a17d727417d"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205274"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654631"
 
 [tools.antigravity-cli."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b"
+checksum = "sha256:1896de6a1430d1d3d2441dacba76750fa1c525186acb7bdba4fd1a17d727417d"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205274"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654631"
 
 [tools.antigravity-cli."platforms.macos-arm64"]
-checksum = "sha256:9308bbf606a651a87bce3aa554c29aad4f4e3f7cec3af0c1b1099a7446dfccaf"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_mac_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205786"
+checksum = "sha256:fd90cfb16d0d9b8a5c30941f87bbcab8abe88435bc020593df910b56254d785e"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_mac_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654628"
 
 [tools.antigravity-cli."platforms.macos-x64"]
-checksum = "sha256:09c458affd73bce52fb1336bd94795401dfafa2c8dbadb176ce48df89072b5a2"
+checksum = "sha256:15081ec762ded9a3557a212fe5940aed6ebe2324d3f1b3a8c4a1adcb5de00f64"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_mac_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205269"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_mac_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654651"
 
 [tools.antigravity-cli."platforms.macos-x64-baseline"]
-checksum = "sha256:09c458affd73bce52fb1336bd94795401dfafa2c8dbadb176ce48df89072b5a2"
+checksum = "sha256:15081ec762ded9a3557a212fe5940aed6ebe2324d3f1b3a8c4a1adcb5de00f64"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_mac_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205269"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_mac_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654651"
 
 [tools.antigravity-cli."platforms.windows-x64"]
-checksum = "sha256:6125a39b0dee763dc826bf16f272ddaa5e535e0057fa95046b9d67c6d5150ebd"
+checksum = "sha256:787610eb8fa90c3ec56aa55d195431872d2152378c99fdbe8ff2e1e1e103c783"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_windows_x64.zip"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205814"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_windows_x64.zip"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654640"
 
 [tools.antigravity-cli."platforms.windows-x64-baseline"]
-checksum = "sha256:6125a39b0dee763dc826bf16f272ddaa5e535e0057fa95046b9d67c6d5150ebd"
+checksum = "sha256:787610eb8fa90c3ec56aa55d195431872d2152378c99fdbe8ff2e1e1e103c783"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_windows_x64.zip"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205814"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.3/agy_cli_windows_x64.zip"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654640"
 
 [[tools.atuin]]
 version = "18.25.1"
@@ -357,64 +357,74 @@ url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/69849524
 provenance = "cosign"
 
 [[tools.claude-code]]
-version = "2.1.332"
+version = "2.1.357"
 backend = "aqua:anthropics/claude-code"
-specifiers = ["2.1.332"]
+specifiers = ["2.1.357"]
 
 [tools.claude-code."platforms.linux-arm64"]
-checksum = "sha256:e9378099be748c8dd473884ec47cf8eea5dfcc3ae70cfaeba2695d06846d28f2"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036289"
+checksum = "sha256:99b955a764bd45c11ab882bfb7f367b5075c4b248726dad13615a08e5aebf630"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925258556"
 
 [tools.claude-code."platforms.linux-arm64-musl"]
-checksum = "sha256:4c06188bf07f158fa3abcbb42332ee295b2bec5ae910fd9990c1b6a8301435ee"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036290"
+checksum = "sha256:cb9aecb7e3e2e8aebac59c4f23da9ad5d6e51c89df405b8cffa2bdcb5128c3a7"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925258244"
 
 [tools.claude-code."platforms.linux-x64"]
-checksum = "sha256:cab5bc60de00f7238b7974d281db4c177385490744ee44b329f6509e1606ca3c"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036647"
+checksum = "sha256:347e947ec92a9dab9bc8eb950a999985c59fdd600b1abfb410c98ac7947c3cc1"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925259508"
 
 [tools.claude-code."platforms.linux-x64-baseline"]
-checksum = "sha256:cab5bc60de00f7238b7974d281db4c177385490744ee44b329f6509e1606ca3c"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036647"
+checksum = "sha256:347e947ec92a9dab9bc8eb950a999985c59fdd600b1abfb410c98ac7947c3cc1"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925259508"
 
 [tools.claude-code."platforms.linux-x64-musl"]
-checksum = "sha256:d1051affbf07ea5073390ca58ca2b8851fa6bbe17824673bef344280e7d28c24"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036294"
+checksum = "sha256:65e51d090485ea99c6d08656ce14f629721b72813213f1eb75629ced825f7e98"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925259004"
 
 [tools.claude-code."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:d1051affbf07ea5073390ca58ca2b8851fa6bbe17824673bef344280e7d28c24"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036294"
+checksum = "sha256:65e51d090485ea99c6d08656ce14f629721b72813213f1eb75629ced825f7e98"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925259004"
 
 [tools.claude-code."platforms.macos-arm64"]
-checksum = "sha256:96d9c674ec1da19b96d1f143129f1a032f65b5991421aeac8d2f1bd4c3881c69"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036291"
+checksum = "sha256:57ada6909b0334688d5d4539716ff90c34cccccd048873b12735a1f090c30348"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925257422"
 
 [tools.claude-code."platforms.macos-x64"]
-checksum = "sha256:be892b18103dbfb5bac905fdfa910d19dde90696b4b5ac7854f343b5bce5a2de"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036288"
+checksum = "sha256:9ca79039b929464ff9d94d83cecb513cd195fc3e9641a447a62664c05dd5fb8d"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925257768"
 
 [tools.claude-code."platforms.macos-x64-baseline"]
-checksum = "sha256:be892b18103dbfb5bac905fdfa910d19dde90696b4b5ac7854f343b5bce5a2de"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036288"
+checksum = "sha256:9ca79039b929464ff9d94d83cecb513cd195fc3e9641a447a62664c05dd5fb8d"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925257768"
 
 [tools.claude-code."platforms.windows-x64"]
-checksum = "sha256:eafee4d453b21d5b4bd15fd185bf02a47e0144df9b58dabb8f21b56a86a7bee1"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036669"
+checksum = "sha256:4e5f5c14efec14d18496165992feac9d7bcf799d9d54ce3ce5032a8f59502e92"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925261433"
 
 [tools.claude-code."platforms.windows-x64-baseline"]
-checksum = "sha256:eafee4d453b21d5b4bd15fd185bf02a47e0144df9b58dabb8f21b56a86a7bee1"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.332/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/789036669"
+checksum = "sha256:4e5f5c14efec14d18496165992feac9d7bcf799d9d54ce3ce5032a8f59502e92"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925261433"
 
 [[tools.cloud-sql-proxy]]
 version = "2.27.0"
@@ -1125,53 +1135,53 @@ checksum = "sha256:f26081f438319757f8a1b46d7d0b2c5ec7583d4038e485e0aa725cfde7885
 url = "https://dl.google.com/go/go1.27.3.windows-amd64.zip"
 
 [[tools.grok]]
-version = "1.0.97"
+version = "1.0.116"
 backend = "http:grok"
-specifiers = ["1.0.97"]
+specifiers = ["1.0.116"]
 
 [tools.grok."platforms.linux-arm64"]
-checksum = "sha256:0185afc76a8e026bbb886ba031458e22053a836e22920b01ba81a87005e126dd"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-aarch64"
+checksum = "sha256:a6ca2d0d93579b4f035037e791e0c2079929a4c905ce61a6fe037ce82636f07c"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-linux-aarch64"
 
 [tools.grok."platforms.linux-arm64-musl"]
-checksum = "sha256:0185afc76a8e026bbb886ba031458e22053a836e22920b01ba81a87005e126dd"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-aarch64"
+checksum = "sha256:a6ca2d0d93579b4f035037e791e0c2079929a4c905ce61a6fe037ce82636f07c"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-linux-aarch64"
 
 [tools.grok."platforms.linux-x64"]
-checksum = "sha256:35a69ef3d4d480e5c4cae199fe07c39eaa9610cf7a6b5227d77a22f4a2b50270"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-x86_64"
+checksum = "sha256:96b7d436d7405eb8b4da5ad5fd9f97c900b8d63175682aa41db119a5ec1c29c0"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-linux-x86_64"
 
 [tools.grok."platforms.linux-x64-baseline"]
-checksum = "sha256:35a69ef3d4d480e5c4cae199fe07c39eaa9610cf7a6b5227d77a22f4a2b50270"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-x86_64"
+checksum = "sha256:96b7d436d7405eb8b4da5ad5fd9f97c900b8d63175682aa41db119a5ec1c29c0"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-linux-x86_64"
 
 [tools.grok."platforms.linux-x64-musl"]
-checksum = "sha256:35a69ef3d4d480e5c4cae199fe07c39eaa9610cf7a6b5227d77a22f4a2b50270"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-x86_64"
+checksum = "sha256:96b7d436d7405eb8b4da5ad5fd9f97c900b8d63175682aa41db119a5ec1c29c0"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-linux-x86_64"
 
 [tools.grok."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:35a69ef3d4d480e5c4cae199fe07c39eaa9610cf7a6b5227d77a22f4a2b50270"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-linux-x86_64"
+checksum = "sha256:96b7d436d7405eb8b4da5ad5fd9f97c900b8d63175682aa41db119a5ec1c29c0"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-linux-x86_64"
 
 [tools.grok."platforms.macos-arm64"]
-checksum = "blake3:3379367066c5eb07b0ba5fcbe27368367c850a096d090d96dd6f42709d4e3673"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-macos-aarch64"
+checksum = "blake3:038111b14ae06fd262cfbe04ce29ee8065d0535df72208aa0b92d68552edbffa"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-macos-aarch64"
 
 [tools.grok."platforms.macos-x64"]
-checksum = "sha256:da7de5e7f1f1c6bace0b1f1f75b95f889ebd8c4069a1dff1ca7b86d755c6a22b"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-macos-x86_64"
+checksum = "sha256:c45c677101be90cc6880560342a3bd8de07d7b4672ca94e06f07e08665d8c946"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-macos-x86_64"
 
 [tools.grok."platforms.macos-x64-baseline"]
-checksum = "sha256:da7de5e7f1f1c6bace0b1f1f75b95f889ebd8c4069a1dff1ca7b86d755c6a22b"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-macos-x86_64"
+checksum = "sha256:c45c677101be90cc6880560342a3bd8de07d7b4672ca94e06f07e08665d8c946"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-macos-x86_64"
 
 [tools.grok."platforms.windows-x64"]
-checksum = "sha256:faa3fc0a18571c490684297a68e5caad0554bb3ce3d2a127ff01106db542cd32"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-windows-x86_64.exe"
+checksum = "sha256:e99f48bc783ee5e0e1f07bb8be2b2501b95f51a877d8b62f21669f4a05940310"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-windows-x86_64.exe"
 
 [tools.grok."platforms.windows-x64-baseline"]
-checksum = "sha256:faa3fc0a18571c490684297a68e5caad0554bb3ce3d2a127ff01106db542cd32"
-url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.97-windows-x86_64.exe"
+checksum = "sha256:e99f48bc783ee5e0e1f07bb8be2b2501b95f51a877d8b62f21669f4a05940310"
+url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-1.0.116-windows-x86_64.exe"
 
 [[tools.jq]]
 version = "1.8.2"
@@ -1523,53 +1533,53 @@ checksum = "sha256:dcc60d59a0746999f99064a01c020445d54d84228c691cdbf25b49ac3b591
 url = "https://nodejs.org/dist/v26.13.0/node-v26.13.0-win-x64.zip"
 
 [[tools.opencode]]
-version = "2.4.3"
+version = "2.6.7"
 backend = "aqua:anomalyco/opencode"
-specifiers = ["2.4.3"]
+specifiers = ["2.6.7"]
 
 [tools.opencode."platforms.linux-arm64"]
-checksum = "sha256:6c7390a391917b0c241a1530b2efb40ac7255d9a2c49dd363f5c7dc8178adaeb"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-arm64.tar.gz"
+checksum = "sha256:0dfa90d9c80b232d017b6d14432306e47ed491eb9e99efdf2a8c2b4e261ee184"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-linux-arm64.tar.gz"
 
 [tools.opencode."platforms.linux-arm64-musl"]
-checksum = "sha256:6c7390a391917b0c241a1530b2efb40ac7255d9a2c49dd363f5c7dc8178adaeb"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-arm64.tar.gz"
+checksum = "sha256:0dfa90d9c80b232d017b6d14432306e47ed491eb9e99efdf2a8c2b4e261ee184"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-linux-arm64.tar.gz"
 
 [tools.opencode."platforms.linux-x64"]
-checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
+checksum = "sha256:528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.linux-x64-baseline"]
-checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
+checksum = "sha256:528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.linux-x64-musl"]
-checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
+checksum = "sha256:528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:1bf509e8055b00693bf14d1623fd74712a7c6c107565e2acf38044944e7535d7"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-linux-x64.tar.gz"
+checksum = "sha256:528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-linux-x64.tar.gz"
 
 [tools.opencode."platforms.macos-arm64"]
-checksum = "blake3:4841bb8a7209a3fd4492a241436c8b710376728317912c04e125c36ba6d6a699"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-darwin-arm64.zip"
+checksum = "blake3:84e20da95bbeb1d3fc58a67fceec9d1089eb501254bf0e2708f0c2278c9bdf24"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-darwin-arm64.zip"
 
 [tools.opencode."platforms.macos-x64"]
-checksum = "sha256:59b31589021b96f6817e04c6e4d0ca5ee929233a39e11aec35f1fb89b8277aac"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-darwin-x64.zip"
+checksum = "sha256:b13e35a091aa5660a878ec47f572665c954259de610bdcbbe8377f2a6ee9350c"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-darwin-x64.zip"
 
 [tools.opencode."platforms.macos-x64-baseline"]
-checksum = "sha256:59b31589021b96f6817e04c6e4d0ca5ee929233a39e11aec35f1fb89b8277aac"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-darwin-x64.zip"
+checksum = "sha256:b13e35a091aa5660a878ec47f572665c954259de610bdcbbe8377f2a6ee9350c"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-darwin-x64.zip"
 
 [tools.opencode."platforms.windows-x64"]
-checksum = "sha256:4b78df40b66b70bb1f7c02690294d4a0467c38f4563b2f35309b402bc77ad92d"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-windows-x64.zip"
+checksum = "sha256:f0714eb89b2dc8390b75f1a739f7ac6bd1a873b046db6673672dd9d8d939f1c2"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-windows-x64.zip"
 
 [tools.opencode."platforms.windows-x64-baseline"]
-checksum = "sha256:4b78df40b66b70bb1f7c02690294d4a0467c38f4563b2f35309b402bc77ad92d"
-url = "https://opencode.ai/files/bin/2.4.3/opencode-windows-x64.zip"
+checksum = "sha256:f0714eb89b2dc8390b75f1a739f7ac6bd1a873b046db6673672dd9d8d939f1c2"
+url = "https://opencode.ai/files/bin/2.6.7/opencode-windows-x64.zip"
 
 [[tools.pre-commit]]
 version = "4.7.0"
