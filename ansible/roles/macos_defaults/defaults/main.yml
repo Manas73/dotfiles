@@ -9,3 +9,6 @@ macos_defaults_extra: []
 macos_defaults_restart_dock: true
 macos_defaults_restart_finder: true
 macos_defaults_restart_systemuiserver: true
+
+# Domain whose icon view is sorted by name (override only for testing).
+macos_defaults_finder_domain: com.apple.finder

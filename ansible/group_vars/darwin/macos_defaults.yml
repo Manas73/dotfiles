@@ -137,6 +137,13 @@ macos_defaults:
       - Restart Finder
 
   - domain: com.apple.finder
+    key: _FXSortFoldersFirstOnDesktop
+    type: bool
+    value: true
+    notify:
+      - Restart Finder
+
+  - domain: com.apple.finder
     key: AppleShowAllExtensions
     type: bool
     value: true
@@ -171,10 +178,41 @@ macos_defaults:
     notify:
       - Restart Finder
 
+  # View: icnv = icon (glyv gallery, Nlsv list, clmv column). These are
+  # defaults: a folder with its own view saved in .DS_Store keeps it.
   - domain: com.apple.finder
     key: FXPreferredViewStyle
     type: string
     value: icnv
+    notify:
+      - Restart Finder
+
+  - domain: com.apple.finder
+    key: FXPreferredSearchViewStyle
+    type: string
+    value: icnv
+    notify:
+      - Restart Finder
+
+  - domain: com.apple.finder
+    key: SearchRecentsSavedViewStyle
+    type: string
+    value: icnv
+    notify:
+      - Restart Finder
+
+  # Order by name in every view.
+  - domain: com.apple.finder
+    key: FXPreferredGroupBy
+    type: string
+    value: Name
+    notify:
+      - Restart Finder
+
+  - domain: com.apple.finder
+    key: FXArrangeGroupViewBy
+    type: string
+    value: Name
     notify:
       - Restart Finder
 

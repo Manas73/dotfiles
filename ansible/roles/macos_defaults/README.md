@@ -10,6 +10,7 @@ Ported intent from the archived nix-darwin
 
 - Skip non-Darwin hosts.
 - Union `macos_defaults` (OS group) + `macos_defaults_extra` (recipe).
+- Sort Finder icon view by name (nested key, so a separate task).
 - Write each entry; notify Dock / Finder / SystemUIServer handlers when
   entries set `notify:`.
 

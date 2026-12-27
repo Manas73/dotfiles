@@ -29,3 +29,29 @@
   when:
     - item.key is defined
     - item.value is defined or (item.state | default('present')) == 'absent'
+
+# Icon view keeps its own sort order in a nested dict, which osx_defaults
+# can't reach. Change only arrangeBy so icon size, spacing, etc. survive.
+# Skipped until Finder has created the dict (it does on first use).
+- name: Read Finder icon view sort order
+  ansible.builtin.shell: >-
+    defaults export {{ macos_defaults_finder_domain }} - |
+    plutil -extract StandardViewSettings.IconViewSettings.arrangeBy raw -o - -
+  register: macos_defaults_icon_sort
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Sort Finder icon view by name
+  ansible.builtin.shell: |
+    set -eu
+    settings=$(defaults export {{ macos_defaults_finder_domain }} - |
+      plutil -extract StandardViewSettings.IconViewSettings xml1 -o - - |
+      plutil -replace arrangeBy -string name -o - -)
+    defaults write {{ macos_defaults_finder_domain }} StandardViewSettings \
+      -dict-add IconViewSettings "$settings"
+  when:
+    - macos_defaults_icon_sort.rc == 0
+    - macos_defaults_icon_sort.stdout | trim != 'name'
+  changed_when: true
+  notify: Restart Finder
